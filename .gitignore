@@ -1,0 +1,32 @@
+# Flutter / Dart generated output
+.dart_tool/
+.packages
+.pub-cache/
+build/
+.flutter-plugins
+.flutter-plugins-dependencies
+
+# Local machine configuration
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
+
+# Environment variables and secrets
+.env
+.env.*
+!.env.example
+android/key.properties
+android/local.properties
+**/*.jks
+**/*.keystore
+**/*_private_key*
+
+# Firebase / platform credentials
+android/app/google-services.json
+ios/Runner/GoogleService-Info.plist
+
+# Logs and temporary files
+*.log
+*.tmp
+*.swp
