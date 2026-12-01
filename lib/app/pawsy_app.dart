@@ -1,0 +1,72 @@
+import 'package:flutter/material.dart';
+
+import '../features/cart/presentation/viewmodels/cart_view_model.dart';
+import '../features/catalog/data/datasources/product_local_data_source.dart';
+import '../features/catalog/data/datasources/product_remote_data_source.dart';
+import '../features/catalog/data/repositories/product_repository_impl.dart';
+import '../features/catalog/domain/entities/product.dart';
+import '../features/catalog/domain/usecases/get_products.dart';
+import '../features/catalog/presentation/viewmodels/catalog_view_model.dart';
+import '../features/catalog/presentation/views/product_detail_page.dart';
+import '../features/home/presentation/views/home_shell.dart';
+import '../core/theme/app_theme.dart';
+
+class PawsyApp extends StatefulWidget {
+  const PawsyApp({super.key});
+
+  @override
+  State<PawsyApp> createState() => _PawsyAppState();
+}
+
+class _PawsyAppState extends State<PawsyApp> {
+  late final CartViewModel _cartViewModel;
+  late final CatalogViewModel _catalogViewModel;
+
+  @override
+  void initState() {
+    super.initState();
+    _cartViewModel = CartViewModel();
+    final repository = ProductRepositoryImpl(
+      remoteDataSource: ProductRemoteDataSource(),
+      localDataSource: ProductLocalDataSource(),
+    );
+    _catalogViewModel = CatalogViewModel(GetProducts(repository));
+  }
+
+  @override
+  void dispose() {
+    _catalogViewModel.dispose();
+    _cartViewModel.dispose();
+    super.dispose();
+  }
+
+  Route<dynamic> _onGenerateRoute(RouteSettings settings) {
+    if (settings.name == '/product-detail') {
+      final product = settings.arguments! as Product;
+      return MaterialPageRoute<void>(
+        settings: settings,
+        builder: (_) =>
+            ProductDetailPage(product: product, cartViewModel: _cartViewModel),
+      );
+    }
+
+    return MaterialPageRoute<void>(
+      settings: settings,
+      builder: (_) => HomeShell(
+        catalogViewModel: _catalogViewModel,
+        cartViewModel: _cartViewModel,
+      ),
+    );
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return MaterialApp(
+      title: 'Pawsy',
+      debugShowCheckedModeBanner: false,
+      theme: AppTheme.light,
+      initialRoute: '/',
+      onGenerateRoute: _onGenerateRoute,
+    );
+  }
+}

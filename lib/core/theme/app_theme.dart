@@ -1,0 +1,56 @@
+import 'package:flutter/material.dart';
+
+class PawsyColors {
+  static const ink = Color(0xFF243A35);
+  static const forest = Color(0xFF24594B);
+  static const leaf = Color(0xFF5C8A68);
+  static const coral = Color(0xFFE98469);
+  static const cream = Color(0xFFF8F6F0);
+  static const paper = Color(0xFFFFFEFB);
+  static const muted = Color(0xFF7A8781);
+  static const line = Color(0xFFE9E8E1);
+}
+
+class AppTheme {
+  static ThemeData get light => ThemeData(
+    useMaterial3: true,
+    scaffoldBackgroundColor: PawsyColors.cream,
+    colorScheme: ColorScheme.fromSeed(
+      seedColor: PawsyColors.forest,
+      primary: PawsyColors.forest,
+      secondary: PawsyColors.coral,
+      surface: PawsyColors.paper,
+    ),
+    textTheme: const TextTheme(
+      headlineMedium: TextStyle(
+        color: PawsyColors.ink,
+        fontSize: 28,
+        height: 1.12,
+        fontWeight: FontWeight.w800,
+        letterSpacing: -0.7,
+      ),
+      titleLarge: TextStyle(
+        color: PawsyColors.ink,
+        fontSize: 20,
+        fontWeight: FontWeight.w800,
+        letterSpacing: -0.3,
+      ),
+      titleMedium: TextStyle(
+        color: PawsyColors.ink,
+        fontSize: 15,
+        fontWeight: FontWeight.w700,
+      ),
+      bodyMedium: TextStyle(
+        color: PawsyColors.muted,
+        fontSize: 13,
+        height: 1.45,
+      ),
+    ),
+    appBarTheme: const AppBarTheme(
+      backgroundColor: PawsyColors.cream,
+      foregroundColor: PawsyColors.ink,
+      elevation: 0,
+      centerTitle: false,
+    ),
+  );
+}

@@ -1,0 +1,98 @@
+[
+  {
+    "id": 1,
+    "name": "Pofuduk Yatak",
+    "title": "Pofuduk Yatak",
+    "description": "Yumuşacık dokusu ve yüksek kenarlarıyla patili dostuna güvenli, konforlu bir dinlenme alanı sunar. Kolay temizlenebilir kumaştan üretilmiştir.",
+    "price": 1299.9,
+    "category": "Dinlenme",
+    "emoji": "🛏",
+    "image": "",
+    "imageUrl": "",
+    "featured": true
+  },
+  {
+    "id": 2,
+    "name": "Renkli Ödül Topu",
+    "title": "Renkli Ödül Topu",
+    "description": "İçine küçük ödül mamaları yerleştirilebilen dayanıklı top, oyun saatini daha keyifli ve hareketli hale getirir.",
+    "price": 249.9,
+    "category": "Oyuncak",
+    "emoji": "🎾",
+    "image": "",
+    "imageUrl": "",
+    "featured": true
+  },
+  {
+    "id": 3,
+    "name": "Günlük Gezdirme Tasması",
+    "title": "Günlük Gezdirme Tasması",
+    "description": "Yumuşak dokuma kayışı ve rahat tutuş sağlayan sapıyla günlük yürüyüşler için tasarlanmıştır.",
+    "price": 389.0,
+    "category": "Yürüyüş",
+    "emoji": "🦮",
+    "image": "",
+    "imageUrl": "",
+    "featured": false
+  },
+  {
+    "id": 4,
+    "name": "Seramik Mama Kabı",
+    "title": "Seramik Mama Kabı",
+    "description": "Kaymaz tabanlı, kolay yıkanabilir seramik mama kabı. Sade formu ev dekorasyonuna uyum sağlar.",
+    "price": 319.5,
+    "category": "Beslenme",
+    "emoji": "🥣",
+    "image": "",
+    "imageUrl": "",
+    "featured": true
+  },
+  {
+    "id": 5,
+    "name": "Tüylü Kedi Oltası",
+    "title": "Tüylü Kedi Oltası",
+    "description": "Hafif çubuğu ve hareketli tüy ucu sayesinde kedinin avcılık içgüdüsünü güvenli oyunlarla destekler.",
+    "price": 179.9,
+    "category": "Oyuncak",
+    "emoji": "🪶",
+    "image": "",
+    "imageUrl": "",
+    "featured": false
+  },
+  {
+    "id": 6,
+    "name": "Taşınabilir Su Şişesi",
+    "title": "Taşınabilir Su Şişesi",
+    "description": "Yürüyüş ve seyahatlerde tek tuşla su içirme kolaylığı sunan sızdırmaz, hafif su şişesi.",
+    "price": 429.0,
+    "category": "Yürüyüş",
+    "emoji": "💧",
+    "image": "",
+    "imageUrl": "",
+    "featured": false
+  },
+  {
+    "id": 7,
+    "name": "Katlanır Tünel",
+    "title": "Katlanır Tünel",
+    "description": "Kediler için saklanma ve keşif alanı. Kullanılmadığında kolayca katlanıp kaldırılabilir.",
+    "price": 549.0,
+    "category": "Dinlenme",
+    "emoji": "🐈",
+    "image": "",
+    "imageUrl": "",
+    "featured": false
+  },
+  {
+    "id": 8,
+    "name": "Doğal Kauçuk Kemik",
+    "title": "Doğal Kauçuk Kemik",
+    "description": "Diş kaşıma ve getirme oyunları için dokulu, dayanıklı doğal kauçuk oyuncak.",
+    "price": 219.9,
+    "category": "Oyuncak",
+    "emoji": "🦴",
+    "image": "",
+    "imageUrl": "",
+    "featured": false
+  }
+]

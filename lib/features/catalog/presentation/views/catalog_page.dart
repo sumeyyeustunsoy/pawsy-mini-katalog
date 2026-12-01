@@ -1,0 +1,378 @@
+import 'package:flutter/material.dart';
+
+import '../../../../core/theme/app_theme.dart';
+import '../../../cart/presentation/viewmodels/cart_view_model.dart';
+import '../../domain/entities/product.dart';
+import '../viewmodels/catalog_view_model.dart';
+import '../widgets/product_card.dart';
+
+class CatalogPage extends StatefulWidget {
+  const CatalogPage({
+    super.key,
+    required this.catalogViewModel,
+    required this.cartViewModel,
+  });
+
+  final CatalogViewModel catalogViewModel;
+  final CartViewModel cartViewModel;
+
+  @override
+  State<CatalogPage> createState() => _CatalogPageState();
+}
+
+class _CatalogPageState extends State<CatalogPage> {
+  final _searchController = TextEditingController();
+
+  @override
+  void dispose() {
+    _searchController.dispose();
+    super.dispose();
+  }
+
+  void _openProduct(Product product) {
+    Navigator.pushNamed(context, '/product-detail', arguments: product);
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return AnimatedBuilder(
+      animation: widget.catalogViewModel,
+      builder: (context, _) {
+        final viewModel = widget.catalogViewModel;
+        return CustomScrollView(
+          slivers: [
+            SliverToBoxAdapter(child: _header()),
+            SliverToBoxAdapter(child: _hero()),
+            SliverToBoxAdapter(child: _searchField(viewModel)),
+            SliverToBoxAdapter(child: _sectionHeading()),
+            SliverToBoxAdapter(child: _categoryList(viewModel)),
+            SliverToBoxAdapter(child: _productsHeading(viewModel)),
+            if (viewModel.isLoading)
+              const SliverFillRemaining(
+                hasScrollBody: false,
+                child: Center(child: CircularProgressIndicator()),
+              )
+            else if (viewModel.errorMessage != null)
+              SliverFillRemaining(
+                hasScrollBody: false,
+                child: _message(
+                  icon: Icons.pets_rounded,
+                  message: viewModel.errorMessage!,
+                  action: TextButton.icon(
+                    onPressed: viewModel.loadProducts,
+                    icon: const Icon(Icons.refresh_rounded),
+                    label: const Text('Yeniden dene'),
+                  ),
+                ),
+              )
+            else if (viewModel.visibleProducts.isEmpty)
+              SliverFillRemaining(
+                hasScrollBody: false,
+                child: _message(
+                  icon: Icons.search_off_rounded,
+                  message: 'Bu aramada ürün bulamadık.',
+                ),
+              )
+            else
+              SliverPadding(
+                padding: const EdgeInsets.fromLTRB(20, 0, 20, 24),
+                sliver: SliverLayoutBuilder(
+                  builder: (context, constraints) {
+                    final columns = constraints.crossAxisExtent > 700 ? 3 : 2;
+                    return SliverGrid.builder(
+                      itemCount: viewModel.visibleProducts.length,
+                      gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
+                        crossAxisCount: columns,
+                        crossAxisSpacing: 12,
+                        mainAxisSpacing: 12,
+                        childAspectRatio: 0.72,
+                      ),
+                      itemBuilder: (context, index) {
+                        final product = viewModel.visibleProducts[index];
+                        return ProductCard(
+                          product: product,
+                          cartViewModel: widget.cartViewModel,
+                          onTap: () => _openProduct(product),
+                        );
+                      },
+                    );
+                  },
+                ),
+              ),
+          ],
+        );
+      },
+    );
+  }
+
+  Widget _header() => Padding(
+    padding: const EdgeInsets.fromLTRB(20, 16, 20, 18),
+    child: Row(
+      children: [
+        Container(
+          width: 43,
+          height: 43,
+          decoration: BoxDecoration(
+            color: PawsyColors.forest,
+            borderRadius: BorderRadius.circular(15),
+          ),
+          child: const Icon(Icons.pets_rounded, color: Colors.white, size: 22),
+        ),
+        const SizedBox(width: 10),
+        const Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Text(
+              'pawsy',
+              style: TextStyle(
+                color: PawsyColors.ink,
+                fontSize: 21,
+                height: 1,
+                fontWeight: FontWeight.w900,
+                letterSpacing: -0.8,
+              ),
+            ),
+            SizedBox(height: 4),
+            Text(
+              'PET ESSENTIALS',
+              style: TextStyle(
+                color: PawsyColors.muted,
+                fontSize: 9,
+                fontWeight: FontWeight.w800,
+                letterSpacing: 1.4,
+              ),
+            ),
+          ],
+        ),
+        const Spacer(),
+        const Icon(
+          Icons.location_on_outlined,
+          color: PawsyColors.leaf,
+          size: 17,
+        ),
+        const SizedBox(width: 4),
+        const Text(
+          'Dostun için seçildi',
+          style: TextStyle(color: PawsyColors.muted, fontSize: 11),
+        ),
+      ],
+    ),
+  );
+
+  Widget _hero() => Padding(
+    padding: const EdgeInsets.symmetric(horizontal: 20),
+    child: LayoutBuilder(
+      builder: (context, constraints) {
+        final petImageSize = (constraints.maxWidth * 0.36).clamp(100.0, 132.0);
+        return Container(
+          height: 190,
+          decoration: BoxDecoration(
+            color: PawsyColors.forest,
+            borderRadius: BorderRadius.circular(28),
+          ),
+          clipBehavior: Clip.antiAlias,
+          child: Stack(
+            children: [
+              Positioned(
+                right: -25,
+                top: -42,
+                child: Container(
+                  width: 180,
+                  height: 180,
+                  decoration: BoxDecoration(
+                    color: Colors.white.withValues(alpha: 0.07),
+                    shape: BoxShape.circle,
+                  ),
+                ),
+              ),
+              Positioned(
+                right: 16,
+                bottom: 16,
+                child: Container(
+                  width: petImageSize,
+                  height: petImageSize,
+                  decoration: const BoxDecoration(
+                    color: Color(0xFFE9C9A8),
+                    shape: BoxShape.circle,
+                  ),
+                  alignment: Alignment.center,
+                  child: Text(
+                    '🐶',
+                    style: TextStyle(fontSize: petImageSize * 0.59),
+                  ),
+                ),
+              ),
+              Positioned(
+                left: 20,
+                right: petImageSize + 27,
+                top: 22,
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Container(
+                      padding: const EdgeInsets.symmetric(
+                        horizontal: 10,
+                        vertical: 6,
+                      ),
+                      decoration: BoxDecoration(
+                        color: PawsyColors.coral,
+                        borderRadius: BorderRadius.circular(20),
+                      ),
+                      child: const Text(
+                        'PAW-SOME PICKS',
+                        style: TextStyle(
+                          color: Colors.white,
+                          fontSize: 9,
+                          fontWeight: FontWeight.w900,
+                          letterSpacing: 1,
+                        ),
+                      ),
+                    ),
+                    const SizedBox(height: 11),
+                    const Text(
+                      'Patili dostlara\nsevgi dolu seçimler.',
+                      style: TextStyle(
+                        color: Colors.white,
+                        fontWeight: FontWeight.w900,
+                        fontSize: 18,
+                        height: 1.16,
+                        letterSpacing: -0.4,
+                      ),
+                    ),
+                    const SizedBox(height: 7),
+                    Text(
+                      'Oyun, bakım ve konfor bir arada.',
+                      style: TextStyle(
+                        color: Colors.white.withValues(alpha: 0.78),
+                        fontSize: 10,
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+              Positioned(
+                right: 22,
+                top: 19,
+                child: Icon(
+                  Icons.favorite_rounded,
+                  size: 24,
+                  color: PawsyColors.coral.withValues(alpha: 0.95),
+                ),
+              ),
+            ],
+          ),
+        );
+      },
+    ),
+  );
+
+  Widget _searchField(CatalogViewModel viewModel) => Padding(
+    padding: const EdgeInsets.fromLTRB(20, 20, 20, 22),
+    child: TextField(
+      controller: _searchController,
+      onChanged: viewModel.search,
+      decoration: InputDecoration(
+        hintText: 'Ürün veya kategori ara',
+        hintStyle: const TextStyle(color: PawsyColors.muted, fontSize: 13),
+        prefixIcon: const Icon(Icons.search_rounded, color: PawsyColors.forest),
+        suffixIcon: _searchController.text.isEmpty
+            ? null
+            : IconButton(
+                onPressed: () {
+                  _searchController.clear();
+                  viewModel.search('');
+                },
+                icon: const Icon(Icons.close_rounded),
+              ),
+        filled: true,
+        fillColor: PawsyColors.paper,
+        contentPadding: const EdgeInsets.symmetric(vertical: 15),
+        border: OutlineInputBorder(
+          borderRadius: BorderRadius.circular(18),
+          borderSide: BorderSide.none,
+        ),
+      ),
+    ),
+  );
+
+  Widget _sectionHeading() => const Padding(
+    padding: EdgeInsets.fromLTRB(20, 0, 20, 12),
+    child: Text(
+      'Dostun ne arıyor?',
+      style: TextStyle(
+        color: PawsyColors.ink,
+        fontSize: 17,
+        fontWeight: FontWeight.w800,
+      ),
+    ),
+  );
+
+  Widget _categoryList(CatalogViewModel viewModel) => SizedBox(
+    height: 45,
+    child: ListView.separated(
+      padding: const EdgeInsets.symmetric(horizontal: 20),
+      scrollDirection: Axis.horizontal,
+      itemCount: viewModel.categories.length,
+      separatorBuilder: (_, __) => const SizedBox(width: 8),
+      itemBuilder: (context, index) {
+        final category = viewModel.categories[index];
+        final isSelected = category == viewModel.selectedCategory;
+        return ChoiceChip(
+          label: Text(category),
+          selected: isSelected,
+          onSelected: (_) => viewModel.selectCategory(category),
+          showCheckmark: false,
+          selectedColor: PawsyColors.forest,
+          backgroundColor: PawsyColors.paper,
+          labelStyle: TextStyle(
+            color: isSelected ? Colors.white : PawsyColors.ink,
+            fontWeight: FontWeight.w700,
+            fontSize: 12,
+          ),
+          side: BorderSide.none,
+          shape: RoundedRectangleBorder(
+            borderRadius: BorderRadius.circular(15),
+          ),
+        );
+      },
+    ),
+  );
+
+  Widget _productsHeading(CatalogViewModel viewModel) => Padding(
+    padding: const EdgeInsets.fromLTRB(20, 22, 20, 12),
+    child: Row(
+      children: [
+        const Expanded(
+          child: Text(
+            'Pati dostlarının favorileri',
+            style: TextStyle(
+              color: PawsyColors.ink,
+              fontSize: 17,
+              fontWeight: FontWeight.w800,
+            ),
+          ),
+        ),
+        Text(
+          '${viewModel.visibleProducts.length} ürün',
+          style: const TextStyle(color: PawsyColors.muted, fontSize: 11),
+        ),
+      ],
+    ),
+  );
+
+  Widget _message({
+    required IconData icon,
+    required String message,
+    Widget? action,
+  }) => Center(
+    child: Column(
+      mainAxisSize: MainAxisSize.min,
+      children: [
+        Icon(icon, color: PawsyColors.leaf, size: 38),
+        const SizedBox(height: 12),
+        Text(message, style: const TextStyle(color: PawsyColors.muted)),
+        if (action != null) action,
+      ],
+    ),
+  );
+}
