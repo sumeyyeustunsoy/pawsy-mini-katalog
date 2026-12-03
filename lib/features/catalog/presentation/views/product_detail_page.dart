@@ -162,8 +162,8 @@ class ProductDetailPage extends StatelessWidget {
           runSpacing: 8,
           children: const [
             _DetailTag(
-              icon: Icons.favorite_outline_rounded,
-              label: 'Dost dostu',
+              icon: Icons.pets_rounded,
+              label: 'Pati dostu',
             ),
             _DetailTag(icon: Icons.spa_outlined, label: 'Özenle seçildi'),
           ],
