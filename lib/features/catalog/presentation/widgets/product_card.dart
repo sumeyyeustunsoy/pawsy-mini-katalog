@@ -96,25 +96,41 @@ class ProductCard extends StatelessWidget {
                   ),
                   AnimatedBuilder(
                     animation: cartViewModel,
-                    builder: (context, _) => InkResponse(
-                      onTap: () => cartViewModel.add(product),
-                      radius: 22,
-                      child: Container(
-                        width: 34,
-                        height: 34,
-                        decoration: const BoxDecoration(
-                          color: PawsyColors.forest,
-                          shape: BoxShape.circle,
-                        ),
-                        child: Icon(
-                          cartViewModel.quantityFor(product.id) > 0
-                              ? Icons.check_rounded
-                              : Icons.add_rounded,
-                          color: Colors.white,
-                          size: 19,
-                        ),
-                      ),
-                    ),
+                    builder: (context, _) {
+                      final quantity = cartViewModel.quantityFor(product.id);
+                      if (quantity == 0) {
+                        return _QuantityButton(
+                          icon: Icons.add_rounded,
+                          onTap: () => cartViewModel.add(product),
+                          filled: true,
+                        );
+                      }
+
+                      return Row(
+                        mainAxisSize: MainAxisSize.min,
+                        children: [
+                          _QuantityButton(
+                            icon: Icons.remove_rounded,
+                            onTap: () => cartViewModel.decrease(product),
+                          ),
+                          Padding(
+                            padding: const EdgeInsets.symmetric(horizontal: 8),
+                            child: Text(
+                              '$quantity',
+                              style: const TextStyle(
+                                color: PawsyColors.ink,
+                                fontSize: 13,
+                                fontWeight: FontWeight.w800,
+                              ),
+                            ),
+                          ),
+                          _QuantityButton(
+                            icon: Icons.add_rounded,
+                            onTap: () => cartViewModel.add(product),
+                          ),
+                        ],
+                      );
+                    },
                   ),
                 ],
               ),
@@ -126,4 +142,35 @@ class ProductCard extends StatelessWidget {
   }
 
   String _price(double value) => '\u20BA${value.toStringAsFixed(2)}';
+}
+
+class _QuantityButton extends StatelessWidget {
+  const _QuantityButton({
+    required this.icon,
+    required this.onTap,
+    this.filled = false,
+  });
+
+  final IconData icon;
+  final VoidCallback onTap;
+  final bool filled;
+
+  @override
+  Widget build(BuildContext context) => Material(
+    color: filled ? PawsyColors.forest : const Color(0xFFEAF0E9),
+    borderRadius: BorderRadius.circular(9),
+    child: InkWell(
+      onTap: onTap,
+      borderRadius: BorderRadius.circular(9),
+      child: SizedBox(
+        width: 28,
+        height: 28,
+        child: Icon(
+          icon,
+          size: 17,
+          color: filled ? Colors.white : PawsyColors.forest,
+        ),
+      ),
+    ),
+  );
 }
