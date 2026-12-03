@@ -66,7 +66,7 @@ class _ProductDetailPageState extends State<ProductDetailPage> {
         ),
         const Spacer(),
         const Text(
-          'ÜRÜN DETAYI',
+          'Pawsy se\u00e7kisi',
           style: TextStyle(
             color: PawsyColors.muted,
             fontSize: 10,
@@ -127,65 +127,78 @@ class _ProductDetailPageState extends State<ProductDetailPage> {
   );
 
   Widget _details(BuildContext context) => Padding(
-    padding: const EdgeInsets.fromLTRB(22, 24, 22, 20),
+    padding: const EdgeInsets.fromLTRB(24, 28, 24, 30),
     child: Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        Row(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Expanded(
-              child: Text(
-                widget.product.name,
-                style: const TextStyle(
-                  color: PawsyColors.ink,
-                  fontSize: 25,
-                  fontWeight: FontWeight.w900,
-                  letterSpacing: -0.6,
-                ),
-              ),
-            ),
-            const SizedBox(width: 12),
-            Text(
-              '\u20BA${widget.product.price.toStringAsFixed(2)}',
-              style: const TextStyle(
-                color: PawsyColors.forest,
-                fontSize: 20,
-                fontWeight: FontWeight.w900,
-              ),
-            ),
-          ],
+        Text(
+          widget.product.name,
+          style: const TextStyle(
+            color: PawsyColors.ink,
+            fontSize: 27,
+            height: 1.12,
+            fontWeight: FontWeight.w900,
+            letterSpacing: -0.7,
+          ),
         ),
-        const SizedBox(height: 18),
+        const SizedBox(height: 12),
+        Container(
+          padding: const EdgeInsets.symmetric(horizontal: 13, vertical: 8),
+          decoration: BoxDecoration(
+            color: const Color(0xFFE8EFE8),
+            borderRadius: BorderRadius.circular(13),
+          ),
+          child: Text(
+            '\u20BA${widget.product.price.toStringAsFixed(2)}',
+            style: const TextStyle(
+              color: PawsyColors.forest,
+              fontSize: 18,
+              fontWeight: FontWeight.w900,
+            ),
+          ),
+        ),
+        const SizedBox(height: 30),
         const Text(
-          'Dostun için neden güzel?',
+          'Pawsy se\u00e7kisi',
           style: TextStyle(
             color: PawsyColors.ink,
-            fontSize: 15,
+            fontSize: 17,
+            fontWeight: FontWeight.w900,
+          ),
+        ),
+        const SizedBox(height: 10),
+        Text(
+          widget.product.description,
+          style: Theme.of(context).textTheme.bodyMedium?.copyWith(
+            fontSize: 14,
+            height: 1.65,
+            color: PawsyColors.muted,
+          ),
+        ),
+        const SizedBox(height: 24),
+        const Text(
+          'Pawsy se\u00e7kisi',
+          style: TextStyle(
+            color: PawsyColors.ink,
+            fontSize: 14,
             fontWeight: FontWeight.w800,
           ),
         ),
-        const SizedBox(height: 8),
-        Text(
-          widget.product.description,
-          style: Theme.of(context).textTheme.bodyMedium,
-        ),
-        const SizedBox(height: 18),
+        const SizedBox(height: 11),
         Wrap(
-          spacing: 8,
-          runSpacing: 8,
+          spacing: 10,
+          runSpacing: 10,
           children: const [
             _DetailTag(
               icon: Icons.pets_rounded,
               label: 'Pati dostu',
             ),
-            _DetailTag(icon: Icons.spa_outlined, label: 'Özenle seçildi'),
+            _DetailTag(icon: Icons.spa_outlined, label: '\u00d6zenle se\u00e7ildi'),
           ],
         ),
       ],
     ),
   );
-
   Widget _bottomAction() => Container(
     padding: const EdgeInsets.fromLTRB(20, 12, 20, 16),
     decoration: const BoxDecoration(
