@@ -5,7 +5,7 @@ import '../../../../core/widgets/product_art.dart';
 import '../../../cart/presentation/viewmodels/cart_view_model.dart';
 import '../../domain/entities/product.dart';
 
-class ProductDetailPage extends StatelessWidget {
+class ProductDetailPage extends StatefulWidget {
   const ProductDetailPage({
     super.key,
     required this.product,
@@ -14,6 +14,20 @@ class ProductDetailPage extends StatelessWidget {
 
   final Product product;
   final CartViewModel cartViewModel;
+
+  @override
+  State<ProductDetailPage> createState() => _ProductDetailPageState();
+}
+
+class _ProductDetailPageState extends State<ProductDetailPage> {
+  bool _justAdded = false;
+
+  Future<void> _addToCart() async {
+    widget.cartViewModel.add(widget.product);
+    setState(() => _justAdded = true);
+    await Future<void>.delayed(const Duration(milliseconds: 1500));
+    if (mounted) setState(() => _justAdded = false);
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -31,7 +45,7 @@ class ProductDetailPage extends StatelessWidget {
                 ],
               ),
             ),
-            _bottomAction(context),
+            _bottomAction(),
           ],
         ),
       ),
@@ -71,7 +85,7 @@ class ProductDetailPage extends StatelessWidget {
     child: Container(
       height: 270,
       decoration: BoxDecoration(
-        color: productColors[product.id % productColors.length],
+        color: productColors[widget.product.id % productColors.length],
         borderRadius: BorderRadius.circular(30),
       ),
       child: Stack(
@@ -86,7 +100,7 @@ class ProductDetailPage extends StatelessWidget {
               color: PawsyColors.ink.withValues(alpha: 0.08),
             ),
           ),
-          ProductArt(product: product, size: 188),
+          ProductArt(product: widget.product, size: 188),
           Positioned(
             left: 16,
             top: 16,
@@ -97,7 +111,7 @@ class ProductDetailPage extends StatelessWidget {
               ),
               padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 7),
               child: Text(
-                product.category.toUpperCase(),
+                widget.product.category.toUpperCase(),
                 style: const TextStyle(
                   color: PawsyColors.forest,
                   fontSize: 9,
@@ -122,7 +136,7 @@ class ProductDetailPage extends StatelessWidget {
           children: [
             Expanded(
               child: Text(
-                product.name,
+                widget.product.name,
                 style: const TextStyle(
                   color: PawsyColors.ink,
                   fontSize: 25,
@@ -133,7 +147,7 @@ class ProductDetailPage extends StatelessWidget {
             ),
             const SizedBox(width: 12),
             Text(
-              '\u20BA${product.price.toStringAsFixed(2)}',
+              '\u20BA${widget.product.price.toStringAsFixed(2)}',
               style: const TextStyle(
                 color: PawsyColors.forest,
                 fontSize: 20,
@@ -153,7 +167,7 @@ class ProductDetailPage extends StatelessWidget {
         ),
         const SizedBox(height: 8),
         Text(
-          product.description,
+          widget.product.description,
           style: Theme.of(context).textTheme.bodyMedium,
         ),
         const SizedBox(height: 18),
@@ -172,7 +186,7 @@ class ProductDetailPage extends StatelessWidget {
     ),
   );
 
-  Widget _bottomAction(BuildContext context) => Container(
+  Widget _bottomAction() => Container(
     padding: const EdgeInsets.fromLTRB(20, 12, 20, 16),
     decoration: const BoxDecoration(
       color: PawsyColors.paper,
@@ -182,19 +196,17 @@ class ProductDetailPage extends StatelessWidget {
       width: double.infinity,
       height: 54,
       child: FilledButton.icon(
-        onPressed: () {
-          cartViewModel.add(product);
-          ScaffoldMessenger.of(context).showSnackBar(
-            SnackBar(
-              content: Text('${product.name} sepete eklendi'),
-              behavior: SnackBarBehavior.floating,
-            ),
-          );
-        },
-        icon: const Icon(Icons.shopping_bag_outlined),
-        label: const Text(
-          'Sepete ekle',
-          style: TextStyle(fontWeight: FontWeight.w800, fontSize: 15),
+        onPressed: _addToCart,
+        icon: Icon(
+          _justAdded ? Icons.check_rounded : Icons.shopping_bag_outlined,
+        ),
+        label: AnimatedSwitcher(
+          duration: const Duration(milliseconds: 180),
+          child: Text(
+            _justAdded ? 'Sepete eklendi' : 'Sepete ekle',
+            key: ValueKey(_justAdded),
+            style: const TextStyle(fontWeight: FontWeight.w800, fontSize: 15),
+          ),
         ),
         style: FilledButton.styleFrom(
           backgroundColor: PawsyColors.forest,
