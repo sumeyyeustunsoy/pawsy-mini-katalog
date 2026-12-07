@@ -19,6 +19,7 @@ class CatalogViewModel extends ChangeNotifier {
   List<Product> _products = [];
   final Set<int> _favoriteIds = {};
   final Map<int, Product> _favoriteProducts = {};
+  Future<void> _favoriteWrites = Future<void>.value();
   bool _isLoading = true;
   String? _errorMessage;
   String _query = '';
@@ -132,11 +133,18 @@ class CatalogViewModel extends ChangeNotifier {
   }
 
   Future<void> _persistFavorites() async {
+    // Serialize writes so a slower earlier platform write cannot overwrite a
+    // more recent favorite change.
+    final productsSnapshot = List<Product>.of(_favoriteProducts.values);
+    final idsSnapshot = Set<int>.of(_favoriteIds);
     try {
-      await _favoriteDataSource.saveFavoriteProducts(
-        _favoriteProducts.values,
-        _favoriteIds,
+      _favoriteWrites = _favoriteWrites.then(
+        (_) => _favoriteDataSource.saveFavoriteProducts(
+          productsSnapshot,
+          idsSnapshot,
+        ),
       );
+      await _favoriteWrites;
     } catch (_) {
       // The catalog stays usable if writing local preferences fails.
     }
