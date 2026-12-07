@@ -10,12 +10,21 @@ class CatalogViewModel extends ChangeNotifier {
 
   final GetProducts _getProducts;
   List<Product> _products = [];
+  final Set<int> _favoriteIds = {};
   bool _isLoading = true;
   String? _errorMessage;
   String _query = '';
   String _selectedCategory = 'Tümü';
 
   List<Product> get products => List.unmodifiable(_products);
+  List<Product> get favorites =>
+      _products.where((product) => _favoriteIds.contains(product.id)).toList();
+  bool isFavorite(int productId) => _favoriteIds.contains(productId);
+
+  void toggleFavorite(Product product) {
+    if (!_favoriteIds.add(product.id)) _favoriteIds.remove(product.id);
+    notifyListeners();
+  }
   bool get isLoading => _isLoading;
   String? get errorMessage => _errorMessage;
   String get selectedCategory => _selectedCategory;

@@ -11,11 +11,15 @@ class ProductCard extends StatelessWidget {
     required this.product,
     required this.cartViewModel,
     required this.onTap,
+    this.isFavorite = false,
+    this.onFavoriteTap,
   });
 
   final Product product;
   final CartViewModel cartViewModel;
   final VoidCallback onTap;
+  final bool isFavorite;
+  final VoidCallback? onFavoriteTap;
 
   @override
   Widget build(BuildContext context) {
@@ -67,6 +71,21 @@ class ProductCard extends StatelessWidget {
                         ),
                       ),
                     ),
+                    if (onFavoriteTap != null)
+                      Positioned(
+                        top: 5,
+                        right: 5,
+                        child: Material(
+                          color: PawsyColors.paper.withValues(alpha: 0.94),
+                          shape: const CircleBorder(),
+                          child: IconButton(
+                            tooltip: isFavorite ? 'Beğenilerimden çıkar' : 'Beğenilerime ekle',
+                            visualDensity: VisualDensity.compact,
+                            onPressed: onFavoriteTap,
+                            icon: Icon(isFavorite ? Icons.favorite_rounded : Icons.favorite_border_rounded, color: isFavorite ? PawsyColors.coral : PawsyColors.forest, size: 19),
+                          ),
+                        ),
+                      ),
                   ],
                 ),
               ),

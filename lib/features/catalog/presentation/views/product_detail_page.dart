@@ -1,19 +1,23 @@
 import 'package:flutter/material.dart';
 
+import '../../../../app/app_settings.dart';
 import '../../../../core/theme/app_theme.dart';
 import '../../../../core/widgets/product_art.dart';
 import '../../../cart/presentation/viewmodels/cart_view_model.dart';
 import '../../domain/entities/product.dart';
+import '../viewmodels/catalog_view_model.dart';
 
 class ProductDetailPage extends StatefulWidget {
   const ProductDetailPage({
     super.key,
     required this.product,
     required this.cartViewModel,
+    required this.catalogViewModel,
   });
 
   final Product product;
   final CartViewModel cartViewModel;
+  final CatalogViewModel catalogViewModel;
 
   @override
   State<ProductDetailPage> createState() => _ProductDetailPageState();
@@ -31,6 +35,7 @@ class _ProductDetailPageState extends State<ProductDetailPage> {
 
   @override
   Widget build(BuildContext context) {
+    final english = AppSettingsScope.of(context).isEnglish;
     return Scaffold(
       backgroundColor: PawsyColors.cream,
       body: SafeArea(
@@ -45,7 +50,7 @@ class _ProductDetailPageState extends State<ProductDetailPage> {
                 ],
               ),
             ),
-            _bottomAction(),
+            _bottomAction(english),
           ],
         ),
       ),
@@ -65,9 +70,9 @@ class _ProductDetailPageState extends State<ProductDetailPage> {
           ),
         ),
         const Spacer(),
-        const Text(
-          'Pawsy se\u00e7kisi',
-          style: TextStyle(
+        Text(
+          AppSettingsScope.of(context).isEnglish ? 'Pawsy picks' : 'Pawsy seçkisi',
+          style: const TextStyle(
             color: PawsyColors.muted,
             fontSize: 10,
             fontWeight: FontWeight.w900,
@@ -75,7 +80,21 @@ class _ProductDetailPageState extends State<ProductDetailPage> {
           ),
         ),
         const Spacer(),
-        const SizedBox(width: 48),
+        AnimatedBuilder(
+          animation: widget.catalogViewModel,
+          builder: (context, _) => IconButton(
+            tooltip: widget.catalogViewModel.isFavorite(widget.product.id)
+                ? 'Beğenilerimden çıkar'
+                : 'Beğenilerime ekle',
+            onPressed: () => widget.catalogViewModel.toggleFavorite(widget.product),
+            icon: Icon(
+              widget.catalogViewModel.isFavorite(widget.product.id)
+                  ? Icons.favorite_rounded
+                  : Icons.favorite_border_rounded,
+              color: PawsyColors.coral,
+            ),
+          ),
+        ),
       ],
     ),
   );
@@ -158,9 +177,9 @@ class _ProductDetailPageState extends State<ProductDetailPage> {
           ),
         ),
         const SizedBox(height: 30),
-        const Text(
-          'Pawsy se\u00e7kisi',
-          style: TextStyle(
+        Text(
+          AppSettingsScope.of(context).isEnglish ? 'About this product' : 'Ürün hakkında',
+          style: const TextStyle(
             color: PawsyColors.ink,
             fontSize: 17,
             fontWeight: FontWeight.w900,
@@ -176,9 +195,9 @@ class _ProductDetailPageState extends State<ProductDetailPage> {
           ),
         ),
         const SizedBox(height: 24),
-        const Text(
-          'Pawsy se\u00e7kisi',
-          style: TextStyle(
+        Text(
+          AppSettingsScope.of(context).isEnglish ? 'The Pawsy selection' : 'Pawsy seçkisi',
+          style: const TextStyle(
             color: PawsyColors.ink,
             fontSize: 14,
             fontWeight: FontWeight.w800,
@@ -199,7 +218,7 @@ class _ProductDetailPageState extends State<ProductDetailPage> {
       ],
     ),
   );
-  Widget _bottomAction() => Container(
+  Widget _bottomAction(bool english) => Container(
     padding: const EdgeInsets.fromLTRB(20, 12, 20, 16),
     decoration: const BoxDecoration(
       color: PawsyColors.paper,
@@ -216,7 +235,9 @@ class _ProductDetailPageState extends State<ProductDetailPage> {
         label: AnimatedSwitcher(
           duration: const Duration(milliseconds: 180),
           child: Text(
-            _justAdded ? 'Sepete eklendi' : 'Sepete ekle',
+            _justAdded
+                ? (english ? 'Added to basket' : 'Sepete eklendi')
+                : (english ? 'Add to basket' : 'Sepete ekle'),
             key: ValueKey(_justAdded),
             style: const TextStyle(fontWeight: FontWeight.w800, fontSize: 15),
           ),

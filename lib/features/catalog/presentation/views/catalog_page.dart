@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../../../../app/app_settings.dart';
 import '../../../../core/theme/app_theme.dart';
 import '../../../cart/presentation/viewmodels/cart_view_model.dart';
 import '../../domain/entities/product.dart';
@@ -39,14 +40,15 @@ class _CatalogPageState extends State<CatalogPage> {
       animation: widget.catalogViewModel,
       builder: (context, _) {
         final viewModel = widget.catalogViewModel;
+        final english = AppSettingsScope.of(context).isEnglish;
         return CustomScrollView(
           slivers: [
             SliverToBoxAdapter(child: _header()),
-            SliverToBoxAdapter(child: _hero()),
-            SliverToBoxAdapter(child: _searchField(viewModel)),
-            SliverToBoxAdapter(child: _sectionHeading()),
+            SliverToBoxAdapter(child: _hero(english)),
+            SliverToBoxAdapter(child: _searchField(viewModel, english)),
+            SliverToBoxAdapter(child: _sectionHeading(english)),
             SliverToBoxAdapter(child: _categoryList(viewModel)),
-            SliverToBoxAdapter(child: _productsHeading(viewModel)),
+            SliverToBoxAdapter(child: _productsHeading(viewModel, english)),
             if (viewModel.isLoading)
               const SliverFillRemaining(
                 hasScrollBody: false,
@@ -70,7 +72,7 @@ class _CatalogPageState extends State<CatalogPage> {
                 hasScrollBody: false,
                 child: _message(
                   icon: Icons.search_off_rounded,
-                  message: 'Bu aramada ürün bulamadık.',
+                  message: english ? 'No products match this search.' : 'Bu aramada ürün bulamadık.',
                 ),
               )
             else
@@ -92,6 +94,8 @@ class _CatalogPageState extends State<CatalogPage> {
                         return ProductCard(
                           product: product,
                           cartViewModel: widget.cartViewModel,
+                          isFavorite: viewModel.isFavorite(product.id),
+                          onFavoriteTap: () => viewModel.toggleFavorite(product),
                           onTap: () => _openProduct(product),
                         );
                       },
@@ -134,7 +138,7 @@ class _CatalogPageState extends State<CatalogPage> {
             ),
             SizedBox(height: 4),
             Text(
-              'PET ESSENTIALS',
+            'PET ESSENTIALS',
               style: TextStyle(
                 color: PawsyColors.muted,
                 fontSize: 9,
@@ -145,21 +149,11 @@ class _CatalogPageState extends State<CatalogPage> {
           ],
         ),
         const Spacer(),
-        const Icon(
-          Icons.location_on_outlined,
-          color: PawsyColors.leaf,
-          size: 17,
-        ),
-        const SizedBox(width: 4),
-        const Text(
-          'Dostun için seçildi',
-          style: TextStyle(color: PawsyColors.muted, fontSize: 11),
-        ),
       ],
     ),
   );
 
-  Widget _hero() => Padding(
+  Widget _hero(bool english) => Padding(
     padding: const EdgeInsets.symmetric(horizontal: 20),
     child: LayoutBuilder(
       builder: (context, constraints) {
@@ -218,9 +212,9 @@ class _CatalogPageState extends State<CatalogPage> {
                         color: PawsyColors.coral,
                         borderRadius: BorderRadius.circular(20),
                       ),
-                      child: const Text(
-                        'PAW-SOME PICKS',
-                        style: TextStyle(
+                      child: Text(
+                        english ? 'PAW-SOME PICKS' : 'PATİ DOSTU SEÇKİ',
+                        style: const TextStyle(
                           color: Colors.white,
                           fontSize: 9,
                           fontWeight: FontWeight.w900,
@@ -229,9 +223,9 @@ class _CatalogPageState extends State<CatalogPage> {
                       ),
                     ),
                     const SizedBox(height: 11),
-                    const Text(
-                      'Patili dostlara\nsevgi dolu seçimler.',
-                      style: TextStyle(
+                    Text(
+                      english ? 'Thoughtful picks\nfor lovely pets.' : 'Patili dostlara\nsevgi dolu seçimler.',
+                      style: const TextStyle(
                         color: Colors.white,
                         fontWeight: FontWeight.w900,
                         fontSize: 18,
@@ -241,7 +235,7 @@ class _CatalogPageState extends State<CatalogPage> {
                     ),
                     const SizedBox(height: 7),
                     Text(
-                      'Oyun, bakım ve konfor bir arada.',
+                      english ? 'Play, care and comfort in one place.' : 'Oyun, bakım ve konfor bir arada.',
                       style: TextStyle(
                         color: Colors.white.withValues(alpha: 0.78),
                         fontSize: 10,
@@ -266,13 +260,13 @@ class _CatalogPageState extends State<CatalogPage> {
     ),
   );
 
-  Widget _searchField(CatalogViewModel viewModel) => Padding(
+  Widget _searchField(CatalogViewModel viewModel, bool english) => Padding(
     padding: const EdgeInsets.fromLTRB(20, 20, 20, 22),
     child: TextField(
       controller: _searchController,
       onChanged: viewModel.search,
       decoration: InputDecoration(
-        hintText: 'Ürün veya kategori ara',
+      hintText: english ? 'Search products or categories' : 'Ürün veya kategori ara',
         hintStyle: const TextStyle(color: PawsyColors.muted, fontSize: 13),
         prefixIcon: const Icon(Icons.search_rounded, color: PawsyColors.forest),
         suffixIcon: _searchController.text.isEmpty
@@ -295,11 +289,11 @@ class _CatalogPageState extends State<CatalogPage> {
     ),
   );
 
-  Widget _sectionHeading() => const Padding(
-    padding: EdgeInsets.fromLTRB(20, 0, 20, 12),
+  Widget _sectionHeading(bool english) => Padding(
+    padding: const EdgeInsets.fromLTRB(20, 0, 20, 12),
     child: Text(
-      'Dostun ne arıyor?',
-      style: TextStyle(
+      english ? 'What does your pet need?' : 'Dostun ne arıyor?',
+      style: const TextStyle(
         color: PawsyColors.ink,
         fontSize: 17,
         fontWeight: FontWeight.w800,
@@ -338,14 +332,14 @@ class _CatalogPageState extends State<CatalogPage> {
     ),
   );
 
-  Widget _productsHeading(CatalogViewModel viewModel) => Padding(
+  Widget _productsHeading(CatalogViewModel viewModel, bool english) => Padding(
     padding: const EdgeInsets.fromLTRB(20, 22, 20, 12),
     child: Row(
       children: [
-        const Expanded(
+        Expanded(
           child: Text(
-            'Pati dostlarının favorileri',
-            style: TextStyle(
+            english ? 'Pet favorites' : 'Pati dostlarının favorileri',
+            style: const TextStyle(
               color: PawsyColors.ink,
               fontSize: 17,
               fontWeight: FontWeight.w800,
@@ -353,7 +347,7 @@ class _CatalogPageState extends State<CatalogPage> {
           ),
         ),
         Text(
-          '${viewModel.visibleProducts.length} ürün',
+          english ? '${viewModel.visibleProducts.length} products' : '${viewModel.visibleProducts.length} ürün',
           style: const TextStyle(color: PawsyColors.muted, fontSize: 11),
         ),
       ],

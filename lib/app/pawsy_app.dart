@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import 'app_settings.dart';
 import '../features/cart/presentation/viewmodels/cart_view_model.dart';
 import '../features/catalog/data/datasources/product_local_data_source.dart';
 import '../features/catalog/data/datasources/product_remote_data_source.dart';
@@ -19,6 +20,8 @@ class PawsyApp extends StatefulWidget {
 }
 
 class _PawsyAppState extends State<PawsyApp> {
+  bool _isDark = false;
+  bool _isEnglish = false;
   late final CartViewModel _cartViewModel;
   late final CatalogViewModel _catalogViewModel;
 
@@ -46,7 +49,11 @@ class _PawsyAppState extends State<PawsyApp> {
       return MaterialPageRoute<void>(
         settings: settings,
         builder: (_) =>
-            ProductDetailPage(product: product, cartViewModel: _cartViewModel),
+            ProductDetailPage(
+              product: product,
+              cartViewModel: _cartViewModel,
+              catalogViewModel: _catalogViewModel,
+            ),
       );
     }
 
@@ -65,8 +72,17 @@ class _PawsyAppState extends State<PawsyApp> {
       title: 'Pawsy',
       debugShowCheckedModeBanner: false,
       theme: AppTheme.light,
+      darkTheme: AppTheme.dark,
+      themeMode: _isDark ? ThemeMode.dark : ThemeMode.light,
       initialRoute: '/',
       onGenerateRoute: _onGenerateRoute,
+      builder: (context, child) => AppSettingsScope(
+        isDark: _isDark,
+        isEnglish: _isEnglish,
+        onDarkChanged: (value) => setState(() => _isDark = value),
+        onLanguageChanged: (value) => setState(() => _isEnglish = value),
+        child: child ?? const SizedBox.shrink(),
+      ),
     );
   }
 }

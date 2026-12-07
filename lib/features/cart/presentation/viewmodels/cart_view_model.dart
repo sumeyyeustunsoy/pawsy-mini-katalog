@@ -49,4 +49,10 @@ class CartViewModel extends ChangeNotifier {
     _items.remove(product.id);
     notifyListeners();
   }
+
+  void clear() {
+    if (_items.isEmpty) return;
+    _items.clear();
+    notifyListeners();
+  }
 }

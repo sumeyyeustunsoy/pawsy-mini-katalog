@@ -1,5 +1,9 @@
 import 'package:flutter/material.dart';
 
+class PawsyThemeMode {
+  static bool isDark = false;
+}
+
 class PawsyColors {
   static const ink = Color(0xFF243A35);
   static const forest = Color(0xFF24594B);
@@ -51,6 +55,21 @@ class AppTheme {
       foregroundColor: PawsyColors.ink,
       elevation: 0,
       centerTitle: false,
+    ),
+  );
+
+  static ThemeData get dark => ThemeData(
+    useMaterial3: true,
+    brightness: Brightness.dark,
+    scaffoldBackgroundColor: const Color(0xFF18231F),
+    colorScheme: ColorScheme.fromSeed(
+      seedColor: PawsyColors.leaf,
+      brightness: Brightness.dark,
+      surface: const Color(0xFF22312B),
+    ),
+    appBarTheme: const AppBarTheme(
+      backgroundColor: Color(0xFF18231F),
+      foregroundColor: Color(0xFFF3F1E9),
     ),
   );
 }
