@@ -6,9 +6,9 @@
     "description": "Yumuşacık dokusu ve yüksek kenarlarıyla patili dostuna güvenli, konforlu bir dinlenme alanı sunar. Kolay temizlenebilir kumaştan üretilmiştir.",
     "price": 1299.9,
     "category": "Dinlenme",
-    "emoji": "🛏",
-    "image": "",
-    "imageUrl": "",
+    "emoji": "🛏️",
+    "image": "assets/images/product_01.png",
+    "imageUrl": "assets/images/product_01.png",
     "featured": true
   },
   {
@@ -19,8 +19,8 @@
     "price": 249.9,
     "category": "Oyuncak",
     "emoji": "🎾",
-    "image": "",
-    "imageUrl": "",
+    "image": "assets/images/product_02.png",
+    "imageUrl": "assets/images/product_02.png",
     "featured": true
   },
   {
@@ -31,8 +31,8 @@
     "price": 389.0,
     "category": "Yürüyüş",
     "emoji": "🦮",
-    "image": "",
-    "imageUrl": "",
+    "image": "assets/images/product_03.png",
+    "imageUrl": "assets/images/product_03.png",
     "featured": false
   },
   {
@@ -43,8 +43,8 @@
     "price": 319.5,
     "category": "Beslenme",
     "emoji": "🥣",
-    "image": "",
-    "imageUrl": "",
+    "image": "assets/images/product_04.png",
+    "imageUrl": "assets/images/product_04.png",
     "featured": true
   },
   {
@@ -55,8 +55,8 @@
     "price": 179.9,
     "category": "Oyuncak",
     "emoji": "🪶",
-    "image": "",
-    "imageUrl": "",
+    "image": "assets/images/product_05.png",
+    "imageUrl": "assets/images/product_05.png",
     "featured": false
   },
   {
@@ -67,8 +67,8 @@
     "price": 429.0,
     "category": "Yürüyüş",
     "emoji": "💧",
-    "image": "",
-    "imageUrl": "",
+    "image": "assets/images/product_06.png",
+    "imageUrl": "assets/images/product_06.png",
     "featured": false
   },
   {
@@ -79,8 +79,8 @@
     "price": 549.0,
     "category": "Dinlenme",
     "emoji": "🐈",
-    "image": "",
-    "imageUrl": "",
+    "image": "assets/images/product_07.png",
+    "imageUrl": "assets/images/product_07.png",
     "featured": false
   },
   {
@@ -91,8 +91,32 @@
     "price": 219.9,
     "category": "Oyuncak",
     "emoji": "🦴",
-    "image": "",
-    "imageUrl": "",
+    "image": "assets/images/product_08.png",
+    "imageUrl": "assets/images/product_08.png",
     "featured": false
+  },
+  {
+    "id": 9,
+    "name": "Düğümlü Halat Oyuncağı",
+    "title": "Düğümlü Halat Oyuncağı",
+    "description": "Dayanıklı örgü yapısı ve düğümlü uçlarıyla çekiştirme oyunlarına eşlik eder.",
+    "price": 289.9,
+    "category": "Oyuncak",
+    "emoji": "🪢",
+    "image": "assets/images/product_09.png",
+    "imageUrl": "assets/images/product_09.png",
+    "featured": false
+  },
+  {
+    "id": 10,
+    "name": "Konforlu Taşıma Çantası",
+    "title": "Konforlu Taşıma Çantası",
+    "description": "Hava alan panelleri ve yumuşak iç yüzeyiyle kısa yolculuklarda konfor sağlar.",
+    "price": 1899.0,
+    "category": "Yolculuk",
+    "emoji": "👜",
+    "image": "assets/images/product_10.png",
+    "imageUrl": "assets/images/product_10.png",
+    "featured": true
   }
 ]

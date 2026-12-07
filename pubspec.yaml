@@ -15,4 +15,13 @@ flutter:
   uses-material-design: true
   assets:
     - assets/data/products.json
-    - assets/images/
+    - assets/images/product_01.png
+    - assets/images/product_02.png
+    - assets/images/product_03.png
+    - assets/images/product_04.png
+    - assets/images/product_05.png
+    - assets/images/product_06.png
+    - assets/images/product_07.png
+    - assets/images/product_08.png
+    - assets/images/product_09.png
+    - assets/images/product_10.png

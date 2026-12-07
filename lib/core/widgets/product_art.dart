@@ -20,6 +20,16 @@ class ProductArt extends StatelessWidget {
 
   Color get _background => productColors[product.id % productColors.length];
 
+  String get _imageAsset {
+    final configuredPath = product.imageUrl;
+    if (configuredPath.startsWith('assets/images/product_') &&
+        configuredPath.endsWith('.png')) {
+      return configuredPath;
+    }
+    final imageNumber = ((product.id - 1) % 10) + 1;
+    return 'assets/images/product_${imageNumber.toString().padLeft(2, '0')}.png';
+  }
+
   @override
   Widget build(BuildContext context) {
     return Container(
@@ -38,24 +48,21 @@ class ProductArt extends StatelessWidget {
             size: size * 0.64,
             color: PawsyColors.ink.withValues(alpha: 0.08),
           ),
-          if (product.imageUrl.isEmpty)
-            Text(product.emoji, style: TextStyle(fontSize: size * 0.46))
-          else
-            ClipRRect(
-              borderRadius: BorderRadius.circular(size * 0.2),
-              child: Image.network(
-                product.imageUrl,
-                width: size * 0.72,
-                height: size * 0.72,
-                fit: BoxFit.contain,
-                errorBuilder: (_, __, ___) => Text(
-                  product.emoji,
-                  style: TextStyle(fontSize: size * 0.46),
-                ),
-              ),
+          ClipRRect(
+            borderRadius: BorderRadius.circular(size * 0.2),
+            child: Image.asset(
+              _imageAsset,
+              width: size * 0.72,
+              height: size * 0.72,
+              fit: BoxFit.contain,
+              errorBuilder: (_, __, ___) => _emojiFallback(),
             ),
+          ),
         ],
       ),
     );
   }
+
+  Widget _emojiFallback() =>
+      Text(product.emoji, style: TextStyle(fontSize: size * 0.46));
 }
