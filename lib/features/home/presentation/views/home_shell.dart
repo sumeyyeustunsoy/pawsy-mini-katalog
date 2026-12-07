@@ -54,6 +54,7 @@ class _HomeShellState extends State<HomeShell> {
       ),
       bottomNavigationBar: NavigationBar(
         selectedIndex: _selectedIndex,
+        indicatorColor: Colors.transparent,
         onDestinationSelected: (index) => setState(() => _selectedIndex = index),
         destinations: [
           NavigationDestination(
