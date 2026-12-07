@@ -84,32 +84,36 @@ class _CatalogPageState extends State<CatalogPage> {
                 ),
               )
             else
-              SliverPadding(
-                padding: const EdgeInsets.fromLTRB(20, 0, 20, 24),
-                sliver: SliverLayoutBuilder(
-                  builder: (context, constraints) {
-                    final columns = constraints.crossAxisExtent > 700 ? 3 : 2;
-                    return SliverGrid.builder(
-                      itemCount: viewModel.visibleProducts.length,
-                      gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
-                        crossAxisCount: columns,
-                        crossAxisSpacing: 12,
-                        mainAxisSpacing: 12,
-                        childAspectRatio: 0.72,
-                      ),
-                      itemBuilder: (context, index) {
-                        final product = viewModel.visibleProducts[index];
-                        return ProductCard(
-                          product: product,
-                          cartViewModel: widget.cartViewModel,
-                          isFavorite: viewModel.isFavorite(product.id),
-                          onFavoriteTap: () =>
-                              viewModel.toggleFavorite(product),
-                          onTap: () => _openProduct(product),
-                        );
-                      },
-                    );
-                  },
+              SliverToBoxAdapter(
+                child: Padding(
+                  padding: const EdgeInsets.fromLTRB(20, 0, 20, 24),
+                  child: LayoutBuilder(
+                    builder: (context, constraints) {
+                      final columns = constraints.maxWidth > 700 ? 3 : 2;
+                      return GridView.builder(
+                        shrinkWrap: true,
+                        physics: const NeverScrollableScrollPhysics(),
+                        itemCount: viewModel.visibleProducts.length,
+                        gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
+                          crossAxisCount: columns,
+                          crossAxisSpacing: 12,
+                          mainAxisSpacing: 12,
+                          childAspectRatio: 0.72,
+                        ),
+                        itemBuilder: (context, index) {
+                          final product = viewModel.visibleProducts[index];
+                          return ProductCard(
+                            product: product,
+                            cartViewModel: widget.cartViewModel,
+                            isFavorite: viewModel.isFavorite(product.id),
+                            onFavoriteTap: () =>
+                                viewModel.toggleFavorite(product),
+                            onTap: () => _openProduct(product),
+                          );
+                        },
+                      );
+                    },
+                  ),
                 ),
               ),
           ],
