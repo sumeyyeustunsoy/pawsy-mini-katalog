@@ -37,7 +37,7 @@ class _ProductDetailPageState extends State<ProductDetailPage> {
   Widget build(BuildContext context) {
     final english = AppSettingsScope.of(context).isEnglish;
     return Scaffold(
-      backgroundColor: PawsyColors.cream,
+      backgroundColor: PawsyPalette.canvas(context),
       body: SafeArea(
         child: Column(
           children: [
@@ -50,7 +50,7 @@ class _ProductDetailPageState extends State<ProductDetailPage> {
                 ],
               ),
             ),
-            _bottomAction(english),
+            _bottomAction(context, english),
           ],
         ),
       ),
@@ -65,15 +65,15 @@ class _ProductDetailPageState extends State<ProductDetailPage> {
           onPressed: () => Navigator.pop(context),
           icon: const Icon(Icons.arrow_back_rounded),
           style: IconButton.styleFrom(
-            backgroundColor: PawsyColors.paper,
-            foregroundColor: PawsyColors.ink,
+            backgroundColor: PawsyPalette.surface(context),
+            foregroundColor: PawsyPalette.text(context),
           ),
         ),
         const Spacer(),
         Text(
           AppSettingsScope.of(context).isEnglish ? 'Pawsy picks' : 'Pawsy seçkisi',
-          style: const TextStyle(
-            color: PawsyColors.muted,
+          style: TextStyle(
+            color: PawsyPalette.muted(context),
             fontSize: 10,
             fontWeight: FontWeight.w900,
             letterSpacing: 1.6,
@@ -152,8 +152,8 @@ class _ProductDetailPageState extends State<ProductDetailPage> {
       children: [
         Text(
           widget.product.name,
-          style: const TextStyle(
-            color: PawsyColors.ink,
+          style: TextStyle(
+            color: PawsyPalette.text(context),
             fontSize: 27,
             height: 1.12,
             fontWeight: FontWeight.w900,
@@ -164,7 +164,7 @@ class _ProductDetailPageState extends State<ProductDetailPage> {
         Container(
           padding: const EdgeInsets.symmetric(horizontal: 13, vertical: 8),
           decoration: BoxDecoration(
-            color: const Color(0xFFE8EFE8),
+            color: PawsyPalette.soft(context),
             borderRadius: BorderRadius.circular(13),
           ),
           child: Text(
@@ -179,8 +179,8 @@ class _ProductDetailPageState extends State<ProductDetailPage> {
         const SizedBox(height: 30),
         Text(
           AppSettingsScope.of(context).isEnglish ? 'About this product' : 'Ürün hakkında',
-          style: const TextStyle(
-            color: PawsyColors.ink,
+          style: TextStyle(
+            color: PawsyPalette.text(context),
             fontSize: 17,
             fontWeight: FontWeight.w900,
           ),
@@ -191,14 +191,14 @@ class _ProductDetailPageState extends State<ProductDetailPage> {
           style: Theme.of(context).textTheme.bodyMedium?.copyWith(
             fontSize: 14,
             height: 1.65,
-            color: PawsyColors.muted,
+          color: PawsyPalette.muted(context),
           ),
         ),
         const SizedBox(height: 24),
         Text(
           AppSettingsScope.of(context).isEnglish ? 'The Pawsy selection' : 'Pawsy seçkisi',
-          style: const TextStyle(
-            color: PawsyColors.ink,
+          style: TextStyle(
+            color: PawsyPalette.text(context),
             fontSize: 14,
             fontWeight: FontWeight.w800,
           ),
@@ -218,11 +218,11 @@ class _ProductDetailPageState extends State<ProductDetailPage> {
       ],
     ),
   );
-  Widget _bottomAction(bool english) => Container(
+  Widget _bottomAction(BuildContext context, bool english) => Container(
     padding: const EdgeInsets.fromLTRB(20, 12, 20, 16),
-    decoration: const BoxDecoration(
-      color: PawsyColors.paper,
-      border: Border(top: BorderSide(color: PawsyColors.line)),
+    decoration: BoxDecoration(
+      color: PawsyPalette.surface(context),
+      border: Border(top: BorderSide(color: PawsyPalette.line(context))),
     ),
     child: SizedBox(
       width: double.infinity,
@@ -264,7 +264,7 @@ class _DetailTag extends StatelessWidget {
   Widget build(BuildContext context) => Container(
     padding: const EdgeInsets.symmetric(horizontal: 11, vertical: 8),
     decoration: BoxDecoration(
-      color: PawsyColors.paper,
+      color: PawsyPalette.surface(context),
       borderRadius: BorderRadius.circular(14),
     ),
     child: Row(
@@ -274,8 +274,8 @@ class _DetailTag extends StatelessWidget {
         const SizedBox(width: 6),
         Text(
           label,
-          style: const TextStyle(
-            color: PawsyColors.ink,
+          style: TextStyle(
+            color: PawsyPalette.text(context),
             fontSize: 11,
             fontWeight: FontWeight.w700,
           ),

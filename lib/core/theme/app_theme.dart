@@ -1,9 +1,5 @@
 import 'package:flutter/material.dart';
 
-class PawsyThemeMode {
-  static bool isDark = false;
-}
-
 class PawsyColors {
   static const ink = Color(0xFF243A35);
   static const forest = Color(0xFF24594B);
@@ -13,6 +9,29 @@ class PawsyColors {
   static const paper = Color(0xFFFFFEFB);
   static const muted = Color(0xFF7A8781);
   static const line = Color(0xFFE9E8E1);
+}
+
+class PawsyPalette {
+  static bool isDark(BuildContext context) =>
+      Theme.of(context).brightness == Brightness.dark;
+  static Color canvas(BuildContext context) => isDark(context)
+      ? const Color(0xFF18231F)
+      : PawsyColors.cream;
+  static Color surface(BuildContext context) => isDark(context)
+      ? const Color(0xFF263630)
+      : PawsyColors.paper;
+  static Color text(BuildContext context) => isDark(context)
+      ? const Color(0xFFF1F4EF)
+      : PawsyColors.ink;
+  static Color muted(BuildContext context) => isDark(context)
+      ? const Color(0xFFB1BEB7)
+      : PawsyColors.muted;
+  static Color soft(BuildContext context) => isDark(context)
+      ? const Color(0xFF34473F)
+      : const Color(0xFFEAF0E9);
+  static Color line(BuildContext context) => isDark(context)
+      ? const Color(0xFF3C5148)
+      : PawsyColors.line;
 }
 
 class AppTheme {

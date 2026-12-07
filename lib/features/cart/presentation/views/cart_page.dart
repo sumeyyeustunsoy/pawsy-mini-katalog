@@ -33,8 +33,8 @@ class CartPage extends StatelessWidget {
                     Expanded(
                       child: Text(
                         english ? 'Basket' : 'Sepetim',
-                        style: const TextStyle(
-                          color: PawsyColors.ink,
+                        style: TextStyle(
+                          color: PawsyPalette.text(context),
                           fontSize: 27,
                           fontWeight: FontWeight.w900,
                           letterSpacing: -0.6,
@@ -54,8 +54,8 @@ class CartPage extends StatelessWidget {
                   items.isEmpty
                       ? (english ? 'Items chosen for your pet will appear here.' : 'Dostun için seçtiklerin burada görünür.')
                       : (english ? '${cartViewModel.itemCount} items in your basket' : '${cartViewModel.itemCount} ürün sepetinde'),
-                  style: const TextStyle(
-                    color: PawsyColors.muted,
+                  style: TextStyle(
+                    color: PawsyPalette.muted(context),
                     fontSize: 13,
                   ),
                 ),
@@ -94,8 +94,8 @@ class CartPage extends StatelessWidget {
         Container(
           width: 118,
           height: 118,
-          decoration: const BoxDecoration(
-            color: Color(0xFFE7EEE6),
+          decoration: BoxDecoration(
+            color: PawsyPalette.soft(context),
             shape: BoxShape.circle,
           ),
           child: const Icon(
@@ -107,8 +107,8 @@ class CartPage extends StatelessWidget {
         const SizedBox(height: 18),
         Text(
           english ? 'Your basket is empty' : 'Sepetin pati pati boş',
-          style: const TextStyle(
-            color: PawsyColors.ink,
+          style: TextStyle(
+            color: PawsyPalette.text(context),
             fontSize: 18,
             fontWeight: FontWeight.w900,
           ),
@@ -116,7 +116,7 @@ class CartPage extends StatelessWidget {
         const SizedBox(height: 7),
         Text(
           english ? 'Shall we find something lovely for your pet?' : 'Dostuna güzel bir şeyler bulalım mı?',
-          style: const TextStyle(color: PawsyColors.muted, fontSize: 13),
+          style: TextStyle(color: PawsyPalette.muted(context), fontSize: 13),
         ),
         const SizedBox(height: 18),
         FilledButton.icon(
@@ -136,7 +136,7 @@ class CartPage extends StatelessWidget {
   Widget _summary(BuildContext context, bool english) => Container(
     padding: const EdgeInsets.all(17),
     decoration: BoxDecoration(
-      color: PawsyColors.paper,
+      color: PawsyPalette.surface(context),
       borderRadius: BorderRadius.circular(22),
     ),
     child: Column(
@@ -146,13 +146,13 @@ class CartPage extends StatelessWidget {
             Expanded(
               child: Text(
                 english ? 'Total' : 'Toplam',
-                style: const TextStyle(color: PawsyColors.muted, fontSize: 13),
+                style: TextStyle(color: PawsyPalette.muted(context), fontSize: 13),
               ),
             ),
             Text(
               '\u20BA${cartViewModel.total.toStringAsFixed(2)}',
-              style: const TextStyle(
-                color: PawsyColors.ink,
+              style: TextStyle(
+                color: PawsyPalette.text(context),
                 fontSize: 18,
                 fontWeight: FontWeight.w900,
               ),
@@ -181,7 +181,7 @@ class CartPage extends StatelessWidget {
         const SizedBox(height: 7),
         Text(
           english ? 'Demo basket only. No real payment is processed.' : 'Eğitim amaçlı sepet simülasyonudur.',
-          style: TextStyle(color: PawsyColors.muted, fontSize: 10),
+          style: TextStyle(color: PawsyPalette.muted(context), fontSize: 10),
         ),
       ],
     ),
@@ -224,7 +224,7 @@ class _CartProductTile extends StatelessWidget {
     return Container(
       padding: const EdgeInsets.all(11),
       decoration: BoxDecoration(
-        color: PawsyColors.paper,
+        color: PawsyPalette.surface(context),
         borderRadius: BorderRadius.circular(21),
       ),
       child: Row(
@@ -239,8 +239,8 @@ class _CartProductTile extends StatelessWidget {
                   product.name,
                   maxLines: 1,
                   overflow: TextOverflow.ellipsis,
-                  style: const TextStyle(
-                    color: PawsyColors.ink,
+                  style: TextStyle(
+                    color: PawsyPalette.text(context),
                     fontSize: 13,
                     fontWeight: FontWeight.w800,
                   ),
@@ -265,8 +265,8 @@ class _CartProductTile extends StatelessWidget {
                       padding: const EdgeInsets.symmetric(horizontal: 10),
                       child: Text(
                         '${line.quantity}',
-                        style: const TextStyle(
-                          color: PawsyColors.ink,
+                  style: TextStyle(
+                    color: PawsyPalette.text(context),
                           fontWeight: FontWeight.w800,
                         ),
                       ),
@@ -283,9 +283,9 @@ class _CartProductTile extends StatelessWidget {
           IconButton(
             tooltip: 'Sepetten çıkar',
             onPressed: () => cartViewModel.remove(product),
-            icon: const Icon(
+            icon: Icon(
               Icons.delete_outline_rounded,
-              color: PawsyColors.muted,
+              color: PawsyPalette.muted(context),
             ),
           ),
         ],
@@ -308,10 +308,10 @@ class _QuantityButton extends StatelessWidget {
       width: 26,
       height: 26,
       decoration: BoxDecoration(
-        color: const Color(0xFFEAF0E9),
+        color: PawsyPalette.soft(context),
         borderRadius: BorderRadius.circular(9),
       ),
-      child: Icon(icon, size: 16, color: PawsyColors.forest),
+      child: Icon(icon, size: 16, color: PawsyPalette.text(context)),
     ),
   );
 }

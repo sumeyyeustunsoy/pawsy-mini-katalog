@@ -46,17 +46,15 @@ class _HomeShellState extends State<HomeShell> {
             cartViewModel: widget.cartViewModel,
             onBrowse: () => setState(() => _selectedIndex = 0),
           ),
+          ProfilePage(
+            catalogViewModel: widget.catalogViewModel,
+            cartViewModel: widget.cartViewModel,
+          ),
         ],
       ),
       bottomNavigationBar: NavigationBar(
         selectedIndex: _selectedIndex,
-        onDestinationSelected: (index) {
-          if (index == 3) {
-            _openProfile();
-          } else {
-            setState(() => _selectedIndex = index);
-          }
-        },
+        onDestinationSelected: (index) => setState(() => _selectedIndex = index),
         destinations: [
           NavigationDestination(
             icon: Icon(Icons.explore_outlined),
@@ -89,11 +87,6 @@ class _HomeShellState extends State<HomeShell> {
     );
   }
 
-  void _openProfile() {
-    Navigator.push(context, MaterialPageRoute<void>(
-      builder: (_) => ProfilePage(catalogViewModel: widget.catalogViewModel, cartViewModel: widget.cartViewModel),
-    ));
-  }
 }
 
 class _FavoritesIcon extends StatelessWidget {

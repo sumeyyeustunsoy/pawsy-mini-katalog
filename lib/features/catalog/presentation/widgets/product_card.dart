@@ -24,7 +24,7 @@ class ProductCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Material(
-      color: PawsyColors.paper,
+      color: PawsyPalette.surface(context),
       borderRadius: BorderRadius.circular(24),
       child: InkWell(
         borderRadius: BorderRadius.circular(24),
@@ -52,7 +52,7 @@ class ProductCard extends StatelessWidget {
                       left: 8,
                       child: DecoratedBox(
                         decoration: BoxDecoration(
-                          color: PawsyColors.paper.withValues(alpha: 0.92),
+                          color: PawsyPalette.surface(context).withValues(alpha: 0.94),
                           borderRadius: BorderRadius.circular(20),
                         ),
                         child: Padding(
@@ -62,8 +62,8 @@ class ProductCard extends StatelessWidget {
                           ),
                           child: Text(
                             product.category,
-                            style: const TextStyle(
-                              color: PawsyColors.forest,
+                            style: TextStyle(
+                              color: PawsyPalette.text(context),
                               fontSize: 10,
                               fontWeight: FontWeight.w700,
                             ),
@@ -76,7 +76,7 @@ class ProductCard extends StatelessWidget {
                         top: 5,
                         right: 5,
                         child: Material(
-                          color: PawsyColors.paper.withValues(alpha: 0.94),
+                          color: PawsyPalette.surface(context).withValues(alpha: 0.94),
                           shape: const CircleBorder(),
                           child: IconButton(
                             tooltip: isFavorite ? 'Beğenilerimden çıkar' : 'Beğenilerime ekle',
@@ -94,8 +94,8 @@ class ProductCard extends StatelessWidget {
                 product.name,
                 maxLines: 1,
                 overflow: TextOverflow.ellipsis,
-                style: const TextStyle(
-                  color: PawsyColors.ink,
+                  style: TextStyle(
+                    color: PawsyPalette.text(context),
                   fontWeight: FontWeight.w800,
                   fontSize: 13,
                 ),
@@ -136,8 +136,8 @@ class ProductCard extends StatelessWidget {
                             padding: const EdgeInsets.symmetric(horizontal: 8),
                             child: Text(
                               '$quantity',
-                              style: const TextStyle(
-                                color: PawsyColors.ink,
+                              style: TextStyle(
+                                color: PawsyPalette.text(context),
                                 fontSize: 13,
                                 fontWeight: FontWeight.w800,
                               ),
@@ -176,7 +176,7 @@ class _QuantityButton extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => Material(
-    color: filled ? PawsyColors.forest : const Color(0xFFEAF0E9),
+    color: filled ? PawsyColors.forest : PawsyPalette.soft(context),
     borderRadius: BorderRadius.circular(9),
     child: InkWell(
       onTap: onTap,
@@ -187,7 +187,7 @@ class _QuantityButton extends StatelessWidget {
         child: Icon(
           icon,
           size: 17,
-          color: filled ? Colors.white : PawsyColors.forest,
+          color: filled ? Colors.white : PawsyPalette.text(context),
         ),
       ),
     ),

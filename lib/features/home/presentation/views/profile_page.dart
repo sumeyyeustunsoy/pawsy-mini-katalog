@@ -71,7 +71,7 @@ class ProfilePage extends StatelessWidget {
             ListTile(contentPadding: EdgeInsets.zero, leading: const Icon(Icons.pets_rounded), title: const Text('Pawsy Mini Katalog'), subtitle: Text(english ? 'Products for pets · v1.0' : 'Evcil dostlar için seçilmiş ürünler · v1.0')),
             Padding(
               padding: EdgeInsets.only(top: 12),
-              child: Text(english ? 'This app is for learning. Basket and checkout are demonstrations only.' : 'Bu uygulama eğitim amaçlıdır. Sepet ve ödeme ekranı gerçek alışveriş yapmaz.', style: TextStyle(color: PawsyColors.muted, fontSize: 12)),
+              child: Text(english ? 'This app is for learning. Basket and checkout are demonstrations only.' : 'Bu uygulama eğitim amaçlıdır. Sepet ve ödeme ekranı gerçek alışveriş yapmaz.', style: TextStyle(color: PawsyPalette.muted(context), fontSize: 12)),
             ),
           ],
         ),
@@ -89,13 +89,13 @@ class _StatCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) => Container(
     padding: const EdgeInsets.all(16),
-    decoration: BoxDecoration(color: PawsyColors.paper, borderRadius: BorderRadius.circular(20)),
+    decoration: BoxDecoration(color: PawsyPalette.surface(context), borderRadius: BorderRadius.circular(20)),
     child: Row(children: [
       Icon(icon, color: PawsyColors.leaf),
       const SizedBox(width: 10),
       Expanded(child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
         Text(value, style: const TextStyle(fontSize: 19, fontWeight: FontWeight.w900)),
-        Text(title, style: const TextStyle(color: PawsyColors.muted, fontSize: 11)),
+        Text(title, style: TextStyle(color: PawsyPalette.muted(context), fontSize: 11)),
       ])),
     ]),
   );
