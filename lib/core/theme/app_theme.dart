@@ -23,6 +23,12 @@ class PawsyPalette {
   static Color text(BuildContext context) => isDark(context)
       ? const Color(0xFFF1F4EF)
       : PawsyColors.ink;
+  static Color accent(BuildContext context) => isDark(context)
+      ? const Color(0xFFA9DDBB)
+      : PawsyColors.forest;
+  static Color action(BuildContext context) => isDark(context)
+      ? const Color(0xFF397A5F)
+      : PawsyColors.forest;
   static Color muted(BuildContext context) => isDark(context)
       ? const Color(0xFFB1BEB7)
       : PawsyColors.muted;

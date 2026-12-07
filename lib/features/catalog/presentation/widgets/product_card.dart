@@ -82,7 +82,7 @@ class ProductCard extends StatelessWidget {
                             tooltip: isFavorite ? 'Beğenilerimden çıkar' : 'Beğenilerime ekle',
                             visualDensity: VisualDensity.compact,
                             onPressed: onFavoriteTap,
-                            icon: Icon(isFavorite ? Icons.favorite_rounded : Icons.favorite_border_rounded, color: isFavorite ? PawsyColors.coral : PawsyColors.forest, size: 19),
+                            icon: Icon(isFavorite ? Icons.favorite_rounded : Icons.favorite_border_rounded, color: isFavorite ? PawsyColors.coral : PawsyPalette.accent(context), size: 19),
                           ),
                         ),
                       ),
@@ -106,8 +106,8 @@ class ProductCard extends StatelessWidget {
                   Expanded(
                     child: Text(
                       _price(product.price),
-                      style: const TextStyle(
-                        color: PawsyColors.forest,
+                      style: TextStyle(
+                        color: PawsyPalette.accent(context),
                         fontWeight: FontWeight.w800,
                         fontSize: 14,
                       ),
@@ -176,7 +176,7 @@ class _QuantityButton extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => Material(
-    color: filled ? PawsyColors.forest : PawsyPalette.soft(context),
+    color: filled ? PawsyPalette.action(context) : PawsyPalette.soft(context),
     borderRadius: BorderRadius.circular(9),
     child: InkWell(
       onTap: onTap,

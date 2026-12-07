@@ -91,7 +91,7 @@ class _StatCard extends StatelessWidget {
     padding: const EdgeInsets.all(16),
     decoration: BoxDecoration(color: PawsyPalette.surface(context), borderRadius: BorderRadius.circular(20)),
     child: Row(children: [
-      Icon(icon, color: PawsyColors.leaf),
+      Icon(icon, color: PawsyPalette.accent(context)),
       const SizedBox(width: 10),
       Expanded(child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
         Text(value, style: const TextStyle(fontSize: 19, fontWeight: FontWeight.w900)),

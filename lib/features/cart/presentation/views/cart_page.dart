@@ -98,9 +98,9 @@ class CartPage extends StatelessWidget {
             color: PawsyPalette.soft(context),
             shape: BoxShape.circle,
           ),
-          child: const Icon(
+          child: Icon(
             Icons.shopping_bag_outlined,
-            color: PawsyColors.leaf,
+            color: PawsyPalette.accent(context),
             size: 47,
           ),
         ),
@@ -248,8 +248,8 @@ class _CartProductTile extends StatelessWidget {
                 const SizedBox(height: 6),
                 Text(
                   '\u20BA${product.price.toStringAsFixed(2)}',
-                  style: const TextStyle(
-                    color: PawsyColors.forest,
+                  style: TextStyle(
+                    color: PawsyPalette.accent(context),
                     fontSize: 13,
                     fontWeight: FontWeight.w800,
                   ),

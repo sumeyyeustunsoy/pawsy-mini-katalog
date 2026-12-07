@@ -91,7 +91,7 @@ class _ProductDetailPageState extends State<ProductDetailPage> {
               widget.catalogViewModel.isFavorite(widget.product.id)
                   ? Icons.favorite_rounded
                   : Icons.favorite_border_rounded,
-              color: PawsyColors.coral,
+              color: PawsyPalette.accent(context),
             ),
           ),
         ),
@@ -169,8 +169,8 @@ class _ProductDetailPageState extends State<ProductDetailPage> {
           ),
           child: Text(
             '\u20BA${widget.product.price.toStringAsFixed(2)}',
-            style: const TextStyle(
-              color: PawsyColors.forest,
+            style: TextStyle(
+              color: PawsyPalette.accent(context),
               fontSize: 18,
               fontWeight: FontWeight.w900,
             ),
@@ -270,7 +270,7 @@ class _DetailTag extends StatelessWidget {
     child: Row(
       mainAxisSize: MainAxisSize.min,
       children: [
-        Icon(icon, color: PawsyColors.leaf, size: 15),
+        Icon(icon, color: PawsyPalette.accent(context), size: 15),
         const SizedBox(width: 6),
         Text(
           label,
