@@ -1,30 +1,74 @@
 import 'package:flutter/foundation.dart';
 
+import '../../data/datasources/favorite_local_data_source.dart';
 import '../../domain/entities/product.dart';
 import '../../domain/usecases/get_products.dart';
 
+enum CatalogSortOrder { recommended, priceLowToHigh, priceHighToLow }
+
 class CatalogViewModel extends ChangeNotifier {
-  CatalogViewModel(this._getProducts) {
-    loadProducts();
+  CatalogViewModel(
+    this._getProducts, {
+    FavoriteLocalDataSource? favoriteDataSource,
+  }) : _favoriteDataSource = favoriteDataSource ?? FavoriteLocalDataSource() {
+    _initialize();
   }
 
   final GetProducts _getProducts;
+  final FavoriteLocalDataSource _favoriteDataSource;
   List<Product> _products = [];
   final Set<int> _favoriteIds = {};
+  final Map<int, Product> _favoriteProducts = {};
   bool _isLoading = true;
   String? _errorMessage;
   String _query = '';
   String _selectedCategory = 'Tümü';
+  CatalogSortOrder _sortOrder = CatalogSortOrder.recommended;
+
+  Future<void> _initialize() async {
+    await _restoreFavorites();
+    await loadProducts();
+  }
 
   List<Product> get products => List.unmodifiable(_products);
-  List<Product> get favorites =>
-      _products.where((product) => _favoriteIds.contains(product.id)).toList();
-  bool isFavorite(int productId) => _favoriteIds.contains(productId);
-
-  void toggleFavorite(Product product) {
-    if (!_favoriteIds.add(product.id)) _favoriteIds.remove(product.id);
-    notifyListeners();
+  List<Product> get favorites {
+    final currentProducts = {
+      for (final product in _products) product.id: product,
+    };
+    return [
+      for (final id in _favoriteIds)
+        _favoriteProducts[id] ?? currentProducts[id],
+    ].whereType<Product>().toList();
   }
+
+  bool isFavorite(int productId) => _favoriteIds.contains(productId);
+  CatalogSortOrder get sortOrder => _sortOrder;
+
+  Future<void> toggleFavorite(Product product) async {
+    if (_favoriteIds.add(product.id)) {
+      _favoriteProducts[product.id] = product;
+    } else {
+      _favoriteProducts.remove(product.id);
+    }
+    notifyListeners();
+    await _persistFavorites();
+  }
+
+  Future<void> _restoreFavorites() async {
+    try {
+      _favoriteProducts.addAll(
+        await _favoriteDataSource.loadFavoriteProducts(),
+      );
+      _favoriteIds.addAll(_favoriteProducts.keys);
+      _favoriteIds.addAll(await _favoriteDataSource.loadLegacyFavoriteIds());
+      _attachAvailableProductsToLegacyFavorites();
+      notifyListeners();
+      await _persistFavorites();
+    } catch (_) {
+      // The catalog remains usable if local storage is unavailable.
+    }
+  }
+
   bool get isLoading => _isLoading;
   String? get errorMessage => _errorMessage;
   String get selectedCategory => _selectedCategory;
@@ -37,7 +81,7 @@ class CatalogViewModel extends ChangeNotifier {
 
   List<Product> get visibleProducts {
     final normalizedQuery = _query.trim().toLowerCase();
-    return _products.where((product) {
+    final filtered = _products.where((product) {
       final matchesCategory =
           _selectedCategory == 'Tümü' || product.category == _selectedCategory;
       final matchesQuery =
@@ -46,6 +90,17 @@ class CatalogViewModel extends ChangeNotifier {
           product.category.toLowerCase().contains(normalizedQuery);
       return matchesCategory && matchesQuery;
     }).toList();
+    switch (_sortOrder) {
+      case CatalogSortOrder.priceLowToHigh:
+        filtered.sort((a, b) => a.price.compareTo(b.price));
+        break;
+      case CatalogSortOrder.priceHighToLow:
+        filtered.sort((a, b) => b.price.compareTo(a.price));
+        break;
+      case CatalogSortOrder.recommended:
+        break;
+    }
+    return filtered;
   }
 
   List<Product> get featuredProducts =>
@@ -57,12 +112,33 @@ class CatalogViewModel extends ChangeNotifier {
     notifyListeners();
     try {
       _products = await _getProducts();
+      _attachAvailableProductsToLegacyFavorites();
+      await _persistFavorites();
       if (_products.isEmpty) _errorMessage = 'Şimdilik gösterilecek ürün yok.';
     } catch (_) {
       _errorMessage = 'Ürünler yüklenemedi. Yeniden deneyebilirsin.';
     } finally {
       _isLoading = false;
       notifyListeners();
+    }
+  }
+
+  void _attachAvailableProductsToLegacyFavorites() {
+    for (final product in _products) {
+      if (_favoriteIds.contains(product.id)) {
+        _favoriteProducts.putIfAbsent(product.id, () => product);
+      }
+    }
+  }
+
+  Future<void> _persistFavorites() async {
+    try {
+      await _favoriteDataSource.saveFavoriteProducts(
+        _favoriteProducts.values,
+        _favoriteIds,
+      );
+    } catch (_) {
+      // The catalog stays usable if writing local preferences fails.
     }
   }
 
@@ -73,6 +149,12 @@ class CatalogViewModel extends ChangeNotifier {
 
   void selectCategory(String value) {
     _selectedCategory = value;
+    notifyListeners();
+  }
+
+  void setSortOrder(CatalogSortOrder value) {
+    if (_sortOrder == value) return;
+    _sortOrder = value;
     notifyListeners();
   }
 }

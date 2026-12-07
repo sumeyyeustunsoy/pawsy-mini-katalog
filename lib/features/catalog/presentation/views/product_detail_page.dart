@@ -6,6 +6,7 @@ import '../../../../core/widgets/product_art.dart';
 import '../../../cart/presentation/viewmodels/cart_view_model.dart';
 import '../../domain/entities/product.dart';
 import '../viewmodels/catalog_view_model.dart';
+import '../widgets/product_card.dart';
 
 class ProductDetailPage extends StatefulWidget {
   const ProductDetailPage({
@@ -47,6 +48,7 @@ class _ProductDetailPageState extends State<ProductDetailPage> {
                   SliverToBoxAdapter(child: _topBar(context)),
                   SliverToBoxAdapter(child: _productVisual()),
                   SliverToBoxAdapter(child: _details(context)),
+                  SliverToBoxAdapter(child: _relatedProducts(context)),
                 ],
               ),
             ),
@@ -71,7 +73,9 @@ class _ProductDetailPageState extends State<ProductDetailPage> {
         ),
         const Spacer(),
         Text(
-          AppSettingsScope.of(context).isEnglish ? 'Pawsy picks' : 'Pawsy seçkisi',
+          AppSettingsScope.of(context).isEnglish
+              ? 'Pawsy picks'
+              : 'Pawsy seçkisi',
           style: TextStyle(
             color: PawsyPalette.muted(context),
             fontSize: 10,
@@ -86,7 +90,8 @@ class _ProductDetailPageState extends State<ProductDetailPage> {
             tooltip: widget.catalogViewModel.isFavorite(widget.product.id)
                 ? 'Beğenilerimden çıkar'
                 : 'Beğenilerime ekle',
-            onPressed: () => widget.catalogViewModel.toggleFavorite(widget.product),
+            onPressed: () =>
+                widget.catalogViewModel.toggleFavorite(widget.product),
             icon: Icon(
               widget.catalogViewModel.isFavorite(widget.product.id)
                   ? Icons.favorite_rounded
@@ -178,7 +183,9 @@ class _ProductDetailPageState extends State<ProductDetailPage> {
         ),
         const SizedBox(height: 30),
         Text(
-          AppSettingsScope.of(context).isEnglish ? 'About this product' : 'Ürün hakkında',
+          AppSettingsScope.of(context).isEnglish
+              ? 'About this product'
+              : 'Ürün hakkında',
           style: TextStyle(
             color: PawsyPalette.text(context),
             fontSize: 17,
@@ -191,12 +198,14 @@ class _ProductDetailPageState extends State<ProductDetailPage> {
           style: Theme.of(context).textTheme.bodyMedium?.copyWith(
             fontSize: 14,
             height: 1.65,
-          color: PawsyPalette.muted(context),
+            color: PawsyPalette.muted(context),
           ),
         ),
         const SizedBox(height: 24),
         Text(
-          AppSettingsScope.of(context).isEnglish ? 'The Pawsy selection' : 'Pawsy seçkisi',
+          AppSettingsScope.of(context).isEnglish
+              ? 'The Pawsy selection'
+              : 'Pawsy seçkisi',
           style: TextStyle(
             color: PawsyPalette.text(context),
             fontSize: 14,
@@ -208,11 +217,11 @@ class _ProductDetailPageState extends State<ProductDetailPage> {
           spacing: 10,
           runSpacing: 10,
           children: const [
+            _DetailTag(icon: Icons.pets_rounded, label: 'Pati dostu'),
             _DetailTag(
-              icon: Icons.pets_rounded,
-              label: 'Pati dostu',
+              icon: Icons.spa_outlined,
+              label: '\u00d6zenle se\u00e7ildi',
             ),
-            _DetailTag(icon: Icons.spa_outlined, label: '\u00d6zenle se\u00e7ildi'),
           ],
         ),
       ],
@@ -252,6 +261,66 @@ class _ProductDetailPageState extends State<ProductDetailPage> {
       ),
     ),
   );
+
+  Widget _relatedProducts(BuildContext context) {
+    final english = AppSettingsScope.of(context).isEnglish;
+    final related = widget.catalogViewModel.products
+        .where(
+          (product) =>
+              product.id != widget.product.id &&
+              product.category == widget.product.category,
+        )
+        .take(8)
+        .toList();
+    if (related.isEmpty) return const SizedBox.shrink();
+
+    return Padding(
+      padding: const EdgeInsets.only(bottom: 28),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Padding(
+            padding: const EdgeInsets.fromLTRB(24, 0, 24, 12),
+            child: Text(
+              english ? 'You may also like' : 'Bunlar da ilgini çekebilir',
+              style: TextStyle(
+                color: PawsyPalette.text(context),
+                fontSize: 17,
+                fontWeight: FontWeight.w900,
+              ),
+            ),
+          ),
+          SizedBox(
+            height: 252,
+            child: ListView.separated(
+              padding: const EdgeInsets.symmetric(horizontal: 20),
+              scrollDirection: Axis.horizontal,
+              itemCount: related.length,
+              separatorBuilder: (_, __) => const SizedBox(width: 12),
+              itemBuilder: (context, index) {
+                final product = related[index];
+                return SizedBox(
+                  width: 174,
+                  child: ProductCard(
+                    product: product,
+                    cartViewModel: widget.cartViewModel,
+                    isFavorite: widget.catalogViewModel.isFavorite(product.id),
+                    onFavoriteTap: () =>
+                        widget.catalogViewModel.toggleFavorite(product),
+                    onTap: () => Navigator.pushNamed(
+                      context,
+                      '/product-detail',
+                      arguments: product,
+                    ),
+                  ),
+                );
+              },
+            ),
+          ),
+        ],
+      ),
+    );
+  }
 }
 
 class _DetailTag extends StatelessWidget {

@@ -45,10 +45,14 @@ class _CatalogPageState extends State<CatalogPage> {
           slivers: [
             SliverToBoxAdapter(child: _header(context)),
             SliverToBoxAdapter(child: _hero(english)),
-            SliverToBoxAdapter(child: _searchField(context, viewModel, english)),
+            SliverToBoxAdapter(
+              child: _searchField(context, viewModel, english),
+            ),
             SliverToBoxAdapter(child: _sectionHeading(context, english)),
             SliverToBoxAdapter(child: _categoryList(context, viewModel)),
-            SliverToBoxAdapter(child: _productsHeading(context, viewModel, english)),
+            SliverToBoxAdapter(
+              child: _productsHeading(context, viewModel, english),
+            ),
             if (viewModel.isLoading)
               const SliverFillRemaining(
                 hasScrollBody: false,
@@ -74,7 +78,9 @@ class _CatalogPageState extends State<CatalogPage> {
                 child: _message(
                   context: context,
                   icon: Icons.search_off_rounded,
-                  message: english ? 'No products match this search.' : 'Bu aramada ürün bulamadık.',
+                  message: english
+                      ? 'No products match this search.'
+                      : 'Bu aramada ürün bulamadık.',
                 ),
               )
             else
@@ -97,7 +103,8 @@ class _CatalogPageState extends State<CatalogPage> {
                           product: product,
                           cartViewModel: widget.cartViewModel,
                           isFavorite: viewModel.isFavorite(product.id),
-                          onFavoriteTap: () => viewModel.toggleFavorite(product),
+                          onFavoriteTap: () =>
+                              viewModel.toggleFavorite(product),
                           onTap: () => _openProduct(product),
                         );
                       },
@@ -226,7 +233,9 @@ class _CatalogPageState extends State<CatalogPage> {
                     ),
                     const SizedBox(height: 11),
                     Text(
-                      english ? 'Thoughtful picks\nfor lovely pets.' : 'Patili dostlara\nsevgi dolu seçimler.',
+                      english
+                          ? 'Thoughtful picks\nfor lovely pets.'
+                          : 'Patili dostlara\nsevgi dolu seçimler.',
                       style: const TextStyle(
                         color: Colors.white,
                         fontWeight: FontWeight.w900,
@@ -237,7 +246,9 @@ class _CatalogPageState extends State<CatalogPage> {
                     ),
                     const SizedBox(height: 7),
                     Text(
-                      english ? 'Play, care and comfort in one place.' : 'Oyun, bakım ve konfor bir arada.',
+                      english
+                          ? 'Play, care and comfort in one place.'
+                          : 'Oyun, bakım ve konfor bir arada.',
                       style: TextStyle(
                         color: Colors.white.withValues(alpha: 0.78),
                         fontSize: 10,
@@ -262,14 +273,20 @@ class _CatalogPageState extends State<CatalogPage> {
     ),
   );
 
-  Widget _searchField(BuildContext context, CatalogViewModel viewModel, bool english) => Padding(
+  Widget _searchField(
+    BuildContext context,
+    CatalogViewModel viewModel,
+    bool english,
+  ) => Padding(
     padding: const EdgeInsets.fromLTRB(20, 20, 20, 22),
     child: TextField(
       controller: _searchController,
       onChanged: viewModel.search,
       decoration: InputDecoration(
-      hintText: english ? 'Search products or categories' : 'Ürün veya kategori ara',
-      hintStyle: TextStyle(color: PawsyPalette.muted(context), fontSize: 13),
+        hintText: english
+            ? 'Search products or categories'
+            : 'Ürün veya kategori ara',
+        hintStyle: TextStyle(color: PawsyPalette.muted(context), fontSize: 13),
         prefixIcon: const Icon(Icons.search_rounded, color: PawsyColors.forest),
         suffixIcon: _searchController.text.isEmpty
             ? null
@@ -281,7 +298,7 @@ class _CatalogPageState extends State<CatalogPage> {
                 icon: const Icon(Icons.close_rounded),
               ),
         filled: true,
-      fillColor: PawsyPalette.surface(context),
+        fillColor: PawsyPalette.surface(context),
         contentPadding: const EdgeInsets.symmetric(vertical: 15),
         border: OutlineInputBorder(
           borderRadius: BorderRadius.circular(18),
@@ -303,38 +320,43 @@ class _CatalogPageState extends State<CatalogPage> {
     ),
   );
 
-  Widget _categoryList(BuildContext context, CatalogViewModel viewModel) => SizedBox(
-    height: 45,
-    child: ListView.separated(
-      padding: const EdgeInsets.symmetric(horizontal: 20),
-      scrollDirection: Axis.horizontal,
-      itemCount: viewModel.categories.length,
-      separatorBuilder: (_, __) => const SizedBox(width: 8),
-      itemBuilder: (context, index) {
-        final category = viewModel.categories[index];
-        final isSelected = category == viewModel.selectedCategory;
-        return ChoiceChip(
-          label: Text(category),
-          selected: isSelected,
-          onSelected: (_) => viewModel.selectCategory(category),
-          showCheckmark: false,
-          selectedColor: PawsyColors.forest,
-          backgroundColor: PawsyPalette.surface(context),
-          labelStyle: TextStyle(
-            color: isSelected ? Colors.white : PawsyPalette.text(context),
-            fontWeight: FontWeight.w700,
-            fontSize: 12,
-          ),
-          side: BorderSide.none,
-          shape: RoundedRectangleBorder(
-            borderRadius: BorderRadius.circular(15),
-          ),
-        );
-      },
-    ),
-  );
+  Widget _categoryList(BuildContext context, CatalogViewModel viewModel) =>
+      SizedBox(
+        height: 45,
+        child: ListView.separated(
+          padding: const EdgeInsets.symmetric(horizontal: 20),
+          scrollDirection: Axis.horizontal,
+          itemCount: viewModel.categories.length,
+          separatorBuilder: (_, __) => const SizedBox(width: 8),
+          itemBuilder: (context, index) {
+            final category = viewModel.categories[index];
+            final isSelected = category == viewModel.selectedCategory;
+            return ChoiceChip(
+              label: Text(category),
+              selected: isSelected,
+              onSelected: (_) => viewModel.selectCategory(category),
+              showCheckmark: false,
+              selectedColor: PawsyColors.forest,
+              backgroundColor: PawsyPalette.surface(context),
+              labelStyle: TextStyle(
+                color: isSelected ? Colors.white : PawsyPalette.text(context),
+                fontWeight: FontWeight.w700,
+                fontSize: 12,
+              ),
+              side: BorderSide.none,
+              shape: RoundedRectangleBorder(
+                borderRadius: BorderRadius.circular(15),
+              ),
+            );
+          },
+        ),
+      );
 
-  Widget _productsHeading(BuildContext context, CatalogViewModel viewModel, bool english) => Padding(
+  Widget _productsHeading(
+    BuildContext context,
+    CatalogViewModel viewModel,
+    bool english,
+  ) => Padding(
     padding: const EdgeInsets.fromLTRB(20, 22, 20, 12),
     child: Row(
       children: [
@@ -349,8 +371,30 @@ class _CatalogPageState extends State<CatalogPage> {
           ),
         ),
         Text(
-          english ? '${viewModel.visibleProducts.length} products' : '${viewModel.visibleProducts.length} ürün',
+          english
+              ? '${viewModel.visibleProducts.length} products'
+              : '${viewModel.visibleProducts.length} ürün',
           style: TextStyle(color: PawsyPalette.muted(context), fontSize: 11),
+        ),
+        PopupMenuButton<CatalogSortOrder>(
+          tooltip: english ? 'Sort products' : 'Ürünleri sırala',
+          initialValue: viewModel.sortOrder,
+          icon: const Icon(Icons.sort_rounded),
+          onSelected: viewModel.setSortOrder,
+          itemBuilder: (context) => [
+            PopupMenuItem(
+              value: CatalogSortOrder.recommended,
+              child: Text(english ? 'Recommended' : 'Önerilen sıralama'),
+            ),
+            PopupMenuItem(
+              value: CatalogSortOrder.priceLowToHigh,
+              child: Text(english ? 'Price: low to high' : 'Fiyat: artan'),
+            ),
+            PopupMenuItem(
+              value: CatalogSortOrder.priceHighToLow,
+              child: Text(english ? 'Price: high to low' : 'Fiyat: azalan'),
+            ),
+          ],
         ),
       ],
     ),

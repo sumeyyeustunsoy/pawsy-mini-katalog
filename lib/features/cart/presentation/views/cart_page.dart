@@ -52,8 +52,12 @@ class CartPage extends StatelessWidget {
                 const SizedBox(height: 5),
                 Text(
                   items.isEmpty
-                      ? (english ? 'Items chosen for your pet will appear here.' : 'Dostun için seçtiklerin burada görünür.')
-                      : (english ? '${cartViewModel.itemCount} items in your basket' : '${cartViewModel.itemCount} ürün sepetinde'),
+                      ? (english
+                            ? 'Items chosen for your pet will appear here.'
+                            : 'Dostun için seçtiklerin burada görünür.')
+                      : (english
+                            ? '${cartViewModel.itemCount} items in your basket'
+                            : '${cartViewModel.itemCount} ürün sepetinde'),
                   style: TextStyle(
                     color: PawsyPalette.muted(context),
                     fontSize: 13,
@@ -115,7 +119,9 @@ class CartPage extends StatelessWidget {
         ),
         const SizedBox(height: 7),
         Text(
-          english ? 'Shall we find something lovely for your pet?' : 'Dostuna güzel bir şeyler bulalım mı?',
+          english
+              ? 'Shall we find something lovely for your pet?'
+              : 'Dostuna güzel bir şeyler bulalım mı?',
           style: TextStyle(color: PawsyPalette.muted(context), fontSize: 13),
         ),
         const SizedBox(height: 18),
@@ -146,7 +152,10 @@ class CartPage extends StatelessWidget {
             Expanded(
               child: Text(
                 english ? 'Total' : 'Toplam',
-                style: TextStyle(color: PawsyPalette.muted(context), fontSize: 13),
+                style: TextStyle(
+                  color: PawsyPalette.muted(context),
+                  fontSize: 13,
+                ),
               ),
             ),
             Text(
@@ -180,7 +189,9 @@ class CartPage extends StatelessWidget {
         ),
         const SizedBox(height: 7),
         Text(
-          english ? 'Demo basket only. No real payment is processed.' : 'Eğitim amaçlı sepet simülasyonudur.',
+          english
+              ? 'Demo basket only. No real payment is processed.'
+              : 'Eğitim amaçlı sepet simülasyonudur.',
           style: TextStyle(color: PawsyPalette.muted(context), fontSize: 10),
         ),
       ],
@@ -190,7 +201,11 @@ class CartPage extends StatelessWidget {
   void _showDemoMessage(BuildContext context) {
     ScaffoldMessenger.of(context).showSnackBar(
       SnackBar(
-        content: Text(AppSettingsScope.of(context).isEnglish ? 'No real payment is processed in this demo.' : 'Bu projede gerçek ödeme alınmaz.'),
+        content: Text(
+          AppSettingsScope.of(context).isEnglish
+              ? 'No real payment is processed in this demo.'
+              : 'Bu projede gerçek ödeme alınmaz.',
+        ),
         behavior: SnackBarBehavior.floating,
       ),
     );
@@ -200,11 +215,31 @@ class CartPage extends StatelessWidget {
     final shouldClear = await showDialog<bool>(
       context: context,
       builder: (context) => AlertDialog(
-        title: Text(AppSettingsScope.of(context).isEnglish ? 'Clear the basket?' : 'Sepet boşaltılsın mı?'),
-        content: Text(AppSettingsScope.of(context).isEnglish ? 'All items will be removed.' : 'Sepetteki tüm ürünler kaldırılacak.'),
+        title: Text(
+          AppSettingsScope.of(context).isEnglish
+              ? 'Clear the basket?'
+              : 'Sepet boşaltılsın mı?',
+        ),
+        content: Text(
+          AppSettingsScope.of(context).isEnglish
+              ? 'All items will be removed.'
+              : 'Sepetteki tüm ürünler kaldırılacak.',
+        ),
         actions: [
-          TextButton(onPressed: () => Navigator.pop(context, false), child: Text(AppSettingsScope.of(context).isEnglish ? 'Cancel' : 'Vazgeç')),
-          FilledButton(onPressed: () => Navigator.pop(context, true), child: Text(AppSettingsScope.of(context).isEnglish ? 'Clear basket' : 'Sepeti boşalt')),
+          TextButton(
+            onPressed: () => Navigator.pop(context, false),
+            child: Text(
+              AppSettingsScope.of(context).isEnglish ? 'Cancel' : 'Vazgeç',
+            ),
+          ),
+          FilledButton(
+            onPressed: () => Navigator.pop(context, true),
+            child: Text(
+              AppSettingsScope.of(context).isEnglish
+                  ? 'Clear basket'
+                  : 'Sepeti boşalt',
+            ),
+          ),
         ],
       ),
     );
@@ -221,6 +256,7 @@ class _CartProductTile extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final product = line.product;
+    final english = AppSettingsScope.of(context).isEnglish;
     return Container(
       padding: const EdgeInsets.all(11),
       decoration: BoxDecoration(
@@ -265,8 +301,8 @@ class _CartProductTile extends StatelessWidget {
                       padding: const EdgeInsets.symmetric(horizontal: 10),
                       child: Text(
                         '${line.quantity}',
-                  style: TextStyle(
-                    color: PawsyPalette.text(context),
+                        style: TextStyle(
+                          color: PawsyPalette.text(context),
                           fontWeight: FontWeight.w800,
                         ),
                       ),
@@ -276,6 +312,17 @@ class _CartProductTile extends StatelessWidget {
                       onTap: () => cartViewModel.add(product),
                     ),
                   ],
+                ),
+                const SizedBox(height: 5),
+                Text(
+                  english
+                      ? 'Subtotal: \u20BA${line.subtotal.toStringAsFixed(2)}'
+                      : 'Ara toplam: \u20BA${line.subtotal.toStringAsFixed(2)}',
+                  style: TextStyle(
+                    color: PawsyPalette.accent(context),
+                    fontSize: 11,
+                    fontWeight: FontWeight.w800,
+                  ),
                 ),
               ],
             ),
