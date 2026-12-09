@@ -31,22 +31,31 @@ class FavoritesPage extends StatelessWidget {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            Padding(
-              padding: const EdgeInsets.fromLTRB(20, 32, 20, 5),
-              child: Text(
-                english ? 'Favorites' : 'Beğendiklerim',
-                style: Theme.of(context).textTheme.headlineMedium,
+            Transform.translate(
+              offset: const Offset(0, 16),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Padding(
+                    padding: const EdgeInsets.fromLTRB(20, 32, 20, 5),
+                    child: Text(
+                      english ? 'Favorites' : 'Beğendiklerim',
+                      style: Theme.of(context).textTheme.headlineMedium,
+                    ),
+                  ),
+                  Padding(
+                    padding: const EdgeInsets.fromLTRB(20, 0, 20, 18),
+                    child: Text(
+                      english
+                          ? '${products.length} saved products'
+                          : '${products.length} ürün kaydedildi',
+                      style: Theme.of(context).textTheme.bodyMedium,
+                    ),
+                  ),
+                ],
               ),
             ),
-            Padding(
-              padding: const EdgeInsets.fromLTRB(20, 0, 20, 18),
-              child: Text(
-                english
-                    ? '${products.length} saved products'
-                    : '${products.length} ürün kaydedildi',
-                style: Theme.of(context).textTheme.bodyMedium,
-              ),
-            ),
+            if (products.isNotEmpty) const SizedBox(height: 16),
             if (products.isEmpty)
               Expanded(
                 child: Center(

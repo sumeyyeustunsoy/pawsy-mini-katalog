@@ -60,7 +60,7 @@ class _ProductDetailPageState extends State<ProductDetailPage> {
   }
 
   Widget _topBar(BuildContext context) => Padding(
-    padding: const EdgeInsets.fromLTRB(18, 20, 18, 12),
+    padding: const EdgeInsets.fromLTRB(18, 24, 18, 12),
     child: Row(
       children: [
         IconButton.filledTonal(
@@ -280,7 +280,7 @@ class _ProductDetailPageState extends State<ProductDetailPage> {
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Padding(
-            padding: const EdgeInsets.fromLTRB(24, 0, 24, 12),
+            padding: const EdgeInsets.fromLTRB(24, 0, 24, 20),
             child: Text(
               english ? 'You may also like' : 'Bunlar da ilgini çekebilir',
               style: TextStyle(

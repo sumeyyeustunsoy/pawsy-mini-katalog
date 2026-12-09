@@ -28,42 +28,55 @@ class CartPage extends StatelessWidget {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Row(
-                  children: [
-                    Expanded(
-                      child: Text(
-                        english ? 'Basket' : 'Sepetim',
-                        style: TextStyle(
-                          color: PawsyPalette.text(context),
-                          fontSize: 27,
-                          fontWeight: FontWeight.w900,
-                          letterSpacing: -0.6,
+                Transform.translate(
+                  offset: const Offset(0, 16),
+                  child: Column(
+                    children: [
+                      Row(
+                        children: [
+                          Expanded(
+                            child: Text(
+                              english ? 'Basket' : 'Sepetim',
+                              style: TextStyle(
+                                color: PawsyPalette.text(context),
+                                fontSize: 27,
+                                fontWeight: FontWeight.w900,
+                                letterSpacing: -0.6,
+                              ),
+                            ),
+                          ),
+                          if (items.isNotEmpty)
+                            TextButton.icon(
+                              onPressed: () => _confirmClear(context),
+                              icon: const Icon(
+                                Icons.delete_sweep_outlined,
+                                size: 18,
+                              ),
+                              label: Text(english ? 'Clear' : 'Boşalt'),
+                            ),
+                        ],
+                      ),
+                      const SizedBox(height: 5),
+                      Align(
+                        alignment: Alignment.centerLeft,
+                        child: Text(
+                          items.isEmpty
+                              ? (english
+                                    ? 'Items chosen for your pet will appear here.'
+                                    : 'Dostun için seçtiklerin burada görünür.')
+                              : (english
+                                    ? '${cartViewModel.itemCount} items in your basket'
+                                    : '${cartViewModel.itemCount} ürün sepetinde'),
+                          style: TextStyle(
+                            color: PawsyPalette.muted(context),
+                            fontSize: 13,
+                          ),
                         ),
                       ),
-                    ),
-                    if (items.isNotEmpty)
-                      TextButton.icon(
-                        onPressed: () => _confirmClear(context),
-                        icon: const Icon(Icons.delete_sweep_outlined, size: 18),
-                        label: Text(english ? 'Clear' : 'Boşalt'),
-                      ),
-                  ],
-                ),
-                const SizedBox(height: 5),
-                Text(
-                  items.isEmpty
-                      ? (english
-                            ? 'Items chosen for your pet will appear here.'
-                            : 'Dostun için seçtiklerin burada görünür.')
-                      : (english
-                            ? '${cartViewModel.itemCount} items in your basket'
-                            : '${cartViewModel.itemCount} ürün sepetinde'),
-                  style: TextStyle(
-                    color: PawsyPalette.muted(context),
-                    fontSize: 13,
+                    ],
                   ),
                 ),
-                const SizedBox(height: 22),
+                const SizedBox(height: 38),
                 if (items.isEmpty)
                   Expanded(child: _emptyCart(context, english))
                 else ...[
