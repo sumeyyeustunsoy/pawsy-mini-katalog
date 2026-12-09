@@ -9,7 +9,7 @@ Flutter ile hazırlanmış, evcil hayvan ürünlerini keşfetmeye yönelik mini 
 - Ürün detay ekranına `Navigator` ve route arguments ile geçiş
 - Sepete ürün ekleme, çıkarma ve adet değiştirme
 - Sepet toplamını hesaplama ve boş sepet görünümü
-- Önce WantAPI üzerinden veri alma; uygun ürün bulunamazsa `assets/data/products.json` dosyasından yükleme
+- `assets/data/products.json` kataloğunu yükleme ve WantAPI'den gelen uygun ürünleri ekleme; API erişilemezse yerel JSON ile çalışmaya devam etme
 - API verisinde ürün görseli varsa gösterme, yüklenemezse uygulama içi illüstrasyonu kullanma
 
 Bu uygulama eğitim amaçlıdır; gerçek sipariş veya ödeme işlemi yapmaz.
@@ -18,7 +18,7 @@ Bu uygulama eğitim amaçlıdır; gerçek sipariş veya ödeme işlemi yapmaz.
 
 - Flutter 3.38.7
 - Dart 3.10.7
-- Yalnızca Flutter SDK bileşenleri; ek paket kullanılmamıştır.
+- Yerel sepet ve beğenilenler kaydı için `shared_preferences` 2.5.2
 
 ## Çalıştırma
 
