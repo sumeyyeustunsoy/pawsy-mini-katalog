@@ -2,6 +2,10 @@ import 'package:flutter/material.dart';
 
 import '../../../../app/app_settings.dart';
 import '../../../../core/theme/app_theme.dart';
+import '../../../account/presentation/viewmodels/account_view_model.dart';
+import '../../../account/presentation/views/address_page.dart';
+import '../../../account/presentation/views/card_page.dart';
+import '../../../account/presentation/views/order_history_page.dart';
 import '../../../cart/presentation/viewmodels/cart_view_model.dart';
 import '../../../catalog/presentation/viewmodels/catalog_view_model.dart';
 
@@ -10,16 +14,22 @@ class ProfilePage extends StatelessWidget {
     super.key,
     required this.catalogViewModel,
     required this.cartViewModel,
+    required this.accountViewModel,
   });
   final CatalogViewModel catalogViewModel;
   final CartViewModel cartViewModel;
+  final AccountViewModel accountViewModel;
 
   @override
   Widget build(BuildContext context) {
     final settings = AppSettingsScope.of(context);
     final english = settings.isEnglish;
     return AnimatedBuilder(
-      animation: Listenable.merge([catalogViewModel, cartViewModel]),
+      animation: Listenable.merge([
+        catalogViewModel,
+        cartViewModel,
+        accountViewModel,
+      ]),
       builder: (context, _) => Scaffold(
         appBar: AppBar(
           toolbarHeight: 68,
@@ -94,6 +104,55 @@ class ProfilePage extends StatelessWidget {
             ),
             const SizedBox(height: 26),
             Text(
+              english ? 'Orders & delivery' : 'Sipariş ve teslimat',
+              style: const TextStyle(fontSize: 16, fontWeight: FontWeight.w900),
+            ),
+            const SizedBox(height: 8),
+            _ProfileAction(
+              icon: Icons.receipt_long_outlined,
+              title: english
+                  ? 'Order history & returns'
+                  : 'Sipariş geçmişi ve iadeler',
+              subtitle: english
+                  ? '${accountViewModel.orders.length} demo orders'
+                  : '${accountViewModel.orders.length} demo sipariş',
+              onTap: () => Navigator.push(
+                context,
+                MaterialPageRoute<void>(
+                  builder: (_) =>
+                      OrderHistoryPage(accountViewModel: accountViewModel),
+                ),
+              ),
+            ),
+            _ProfileAction(
+              icon: Icons.location_on_outlined,
+              title: english ? 'Delivery address' : 'Teslimat adresim',
+              subtitle: accountViewModel.profile.address.isEmpty
+                  ? (english ? 'Add an address' : 'Adres ekle')
+                  : '${accountViewModel.profile.district}, ${accountViewModel.profile.city}',
+              onTap: () => Navigator.push(
+                context,
+                MaterialPageRoute<void>(
+                  builder: (_) =>
+                      AddressPage(accountViewModel: accountViewModel),
+                ),
+              ),
+            ),
+            _ProfileAction(
+              icon: Icons.credit_card_outlined,
+              title: english ? 'Saved demo card' : 'Kayıtlı demo kartı',
+              subtitle: accountViewModel.profile.cardLastFour.isEmpty
+                  ? (english ? 'Add a card' : 'Kart ekle')
+                  : '•••• ${accountViewModel.profile.cardLastFour}',
+              onTap: () => Navigator.push(
+                context,
+                MaterialPageRoute<void>(
+                  builder: (_) => CardPage(accountViewModel: accountViewModel),
+                ),
+              ),
+            ),
+            const SizedBox(height: 22),
+            Text(
               english ? 'Preferences' : 'Tercihler',
               style: const TextStyle(fontSize: 16, fontWeight: FontWeight.w900),
             ),
@@ -160,6 +219,30 @@ class ProfilePage extends StatelessWidget {
       ),
     );
   }
+}
+
+class _ProfileAction extends StatelessWidget {
+  const _ProfileAction({
+    required this.icon,
+    required this.title,
+    required this.subtitle,
+    required this.onTap,
+  });
+
+  final IconData icon;
+  final String title;
+  final String subtitle;
+  final VoidCallback onTap;
+
+  @override
+  Widget build(BuildContext context) => ListTile(
+    contentPadding: EdgeInsets.zero,
+    leading: Icon(icon, color: PawsyPalette.accent(context)),
+    title: Text(title),
+    subtitle: Text(subtitle, maxLines: 1, overflow: TextOverflow.ellipsis),
+    trailing: const Icon(Icons.chevron_right_rounded),
+    onTap: onTap,
+  );
 }
 
 class _StatCard extends StatelessWidget {

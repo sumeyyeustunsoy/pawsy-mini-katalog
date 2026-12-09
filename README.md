@@ -9,10 +9,16 @@ Flutter ile hazırlanmış, evcil hayvan ürünlerini keşfetmeye yönelik mini 
 - Ürün detay ekranına `Navigator` ve route arguments ile geçiş
 - Sepete ürün ekleme, çıkarma ve adet değiştirme
 - Sepet toplamını hesaplama ve boş sepet görünümü
+- Sepetten teslimat adresi onayına, ardından demo ödeme adımına geçiş
+- Demo sipariş oluşturma ve profil ekranında sipariş geçmişini görüntüleme
+- Siparişler için yerel iade talebi oluşturma
+- Teslimat adresini ve kayıtlı demo kart özetini profilden güncelleme
+- Sepet, beğenilenler, adres, kart özeti, sipariş ve iade bilgilerini cihazda saklama
 - `assets/data/products.json` kataloğunu yükleme ve WantAPI'den gelen uygun ürünleri ekleme; API erişilemezse yerel JSON ile çalışmaya devam etme
 - API verisinde ürün görseli varsa gösterme, yüklenemezse uygulama içi illüstrasyonu kullanma
 
 Bu uygulama eğitim amaçlıdır; gerçek sipariş veya ödeme işlemi yapmaz.
+Kart numarasının tamamı, son kullanma tarihi ve CVV kaydedilmez; kart özetinde yalnızca son dört hane tutulur.
 
 ## Kullanılan teknolojiler
 

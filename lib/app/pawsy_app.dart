@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import 'app_settings.dart';
+import '../features/account/presentation/viewmodels/account_view_model.dart';
 import '../features/cart/presentation/viewmodels/cart_view_model.dart';
 import '../features/catalog/data/datasources/product_local_data_source.dart';
 import '../features/catalog/data/datasources/product_remote_data_source.dart';
@@ -23,12 +24,14 @@ class _PawsyAppState extends State<PawsyApp> {
   bool _isDark = false;
   bool _isEnglish = false;
   late final CartViewModel _cartViewModel;
+  late final AccountViewModel _accountViewModel;
   late final CatalogViewModel _catalogViewModel;
 
   @override
   void initState() {
     super.initState();
     _cartViewModel = CartViewModel();
+    _accountViewModel = AccountViewModel();
     final repository = ProductRepositoryImpl(
       remoteDataSource: ProductRemoteDataSource(),
       localDataSource: ProductLocalDataSource(),
@@ -40,6 +43,7 @@ class _PawsyAppState extends State<PawsyApp> {
   void dispose() {
     _catalogViewModel.dispose();
     _cartViewModel.dispose();
+    _accountViewModel.dispose();
     super.dispose();
   }
 
@@ -48,12 +52,11 @@ class _PawsyAppState extends State<PawsyApp> {
       final product = settings.arguments! as Product;
       return MaterialPageRoute<void>(
         settings: settings,
-        builder: (_) =>
-            ProductDetailPage(
-              product: product,
-              cartViewModel: _cartViewModel,
-              catalogViewModel: _catalogViewModel,
-            ),
+        builder: (_) => ProductDetailPage(
+          product: product,
+          cartViewModel: _cartViewModel,
+          catalogViewModel: _catalogViewModel,
+        ),
       );
     }
 
@@ -62,6 +65,7 @@ class _PawsyAppState extends State<PawsyApp> {
       builder: (_) => HomeShell(
         catalogViewModel: _catalogViewModel,
         cartViewModel: _cartViewModel,
+        accountViewModel: _accountViewModel,
       ),
     );
   }

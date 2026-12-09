@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../../../../app/app_settings.dart';
+import '../../../account/presentation/viewmodels/account_view_model.dart';
 import '../../../cart/presentation/viewmodels/cart_view_model.dart';
 import '../../../cart/presentation/views/cart_page.dart';
 import '../../../catalog/presentation/viewmodels/catalog_view_model.dart';
@@ -13,10 +14,12 @@ class HomeShell extends StatefulWidget {
     super.key,
     required this.catalogViewModel,
     required this.cartViewModel,
+    required this.accountViewModel,
   });
 
   final CatalogViewModel catalogViewModel;
   final CartViewModel cartViewModel;
+  final AccountViewModel accountViewModel;
 
   @override
   State<HomeShell> createState() => _HomeShellState();
@@ -40,22 +43,29 @@ class _HomeShellState extends State<HomeShell> {
             catalogViewModel: widget.catalogViewModel,
             cartViewModel: widget.cartViewModel,
             onBrowse: () => setState(() => _selectedIndex = 0),
-            onProductTap: (product) => Navigator.pushNamed(context, '/product-detail', arguments: product),
+            onProductTap: (product) => Navigator.pushNamed(
+              context,
+              '/product-detail',
+              arguments: product,
+            ),
           ),
           CartPage(
             cartViewModel: widget.cartViewModel,
+            accountViewModel: widget.accountViewModel,
             onBrowse: () => setState(() => _selectedIndex = 0),
           ),
           ProfilePage(
             catalogViewModel: widget.catalogViewModel,
             cartViewModel: widget.cartViewModel,
+            accountViewModel: widget.accountViewModel,
           ),
         ],
       ),
       bottomNavigationBar: NavigationBar(
         selectedIndex: _selectedIndex,
         indicatorColor: Colors.transparent,
-        onDestinationSelected: (index) => setState(() => _selectedIndex = index),
+        onDestinationSelected: (index) =>
+            setState(() => _selectedIndex = index),
         destinations: [
           NavigationDestination(
             icon: Icon(Icons.explore_outlined),
@@ -63,8 +73,14 @@ class _HomeShellState extends State<HomeShell> {
             label: english ? 'Explore' : 'Keşfet',
           ),
           NavigationDestination(
-            icon: _FavoritesIcon(catalogViewModel: widget.catalogViewModel, selected: false),
-            selectedIcon: _FavoritesIcon(catalogViewModel: widget.catalogViewModel, selected: true),
+            icon: _FavoritesIcon(
+              catalogViewModel: widget.catalogViewModel,
+              selected: false,
+            ),
+            selectedIcon: _FavoritesIcon(
+              catalogViewModel: widget.catalogViewModel,
+              selected: true,
+            ),
             label: english ? 'Favorites' : 'Beğenilenler',
           ),
           NavigationDestination(
@@ -87,11 +103,13 @@ class _HomeShellState extends State<HomeShell> {
       ),
     );
   }
-
 }
 
 class _FavoritesIcon extends StatelessWidget {
-  const _FavoritesIcon({required this.catalogViewModel, required this.selected});
+  const _FavoritesIcon({
+    required this.catalogViewModel,
+    required this.selected,
+  });
   final CatalogViewModel catalogViewModel;
   final bool selected;
   @override
@@ -100,7 +118,9 @@ class _FavoritesIcon extends StatelessWidget {
     builder: (context, _) => Badge(
       isLabelVisible: catalogViewModel.favorites.isNotEmpty,
       label: Text('${catalogViewModel.favorites.length}'),
-      child: Icon(selected ? Icons.favorite_rounded : Icons.favorite_border_rounded),
+      child: Icon(
+        selected ? Icons.favorite_rounded : Icons.favorite_border_rounded,
+      ),
     ),
   );
 }

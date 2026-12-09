@@ -3,16 +3,20 @@ import 'package:flutter/material.dart';
 import '../../../../app/app_settings.dart';
 import '../../../../core/theme/app_theme.dart';
 import '../../../../core/widgets/product_art.dart';
+import '../../../account/presentation/viewmodels/account_view_model.dart';
+import '../../../account/presentation/views/address_page.dart';
 import '../viewmodels/cart_view_model.dart';
 
 class CartPage extends StatelessWidget {
   const CartPage({
     super.key,
     required this.cartViewModel,
+    required this.accountViewModel,
     required this.onBrowse,
   });
 
   final CartViewModel cartViewModel;
+  final AccountViewModel accountViewModel;
   final VoidCallback onBrowse;
 
   @override
@@ -186,7 +190,16 @@ class CartPage extends StatelessWidget {
           width: double.infinity,
           height: 50,
           child: FilledButton(
-            onPressed: () => _showDemoMessage(context),
+            onPressed: () => Navigator.push(
+              context,
+              MaterialPageRoute<void>(
+                builder: (_) => AddressPage(
+                  accountViewModel: accountViewModel,
+                  cartViewModel: cartViewModel,
+                  checkout: true,
+                ),
+              ),
+            ),
             style: FilledButton.styleFrom(
               backgroundColor: PawsyColors.forest,
               foregroundColor: Colors.white,
@@ -210,19 +223,6 @@ class CartPage extends StatelessWidget {
       ],
     ),
   );
-
-  void _showDemoMessage(BuildContext context) {
-    ScaffoldMessenger.of(context).showSnackBar(
-      SnackBar(
-        content: Text(
-          AppSettingsScope.of(context).isEnglish
-              ? 'No real payment is processed in this demo.'
-              : 'Bu projede gerçek ödeme alınmaz.',
-        ),
-        behavior: SnackBarBehavior.floating,
-      ),
-    );
-  }
 
   Future<void> _confirmClear(BuildContext context) async {
     final shouldClear = await showDialog<bool>(
