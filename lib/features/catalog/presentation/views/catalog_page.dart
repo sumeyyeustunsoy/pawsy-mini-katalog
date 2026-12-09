@@ -126,53 +126,46 @@ class _CatalogPageState extends State<CatalogPage> {
   }
 
   Widget _header(BuildContext context) => Padding(
-    padding: const EdgeInsets.fromLTRB(20, 28, 20, 18),
-    child: Transform.translate(
-      offset: const Offset(0, 16),
-      child: Row(
-        children: [
-          Container(
-            width: 43,
-            height: 43,
-            decoration: BoxDecoration(
-              color: PawsyColors.forest,
-              borderRadius: BorderRadius.circular(15),
-            ),
-            child: const Icon(
-              Icons.pets_rounded,
-              color: Colors.white,
-              size: 22,
-            ),
+    padding: const EdgeInsets.fromLTRB(20, 44, 20, 18),
+    child: Row(
+      children: [
+        Container(
+          width: 43,
+          height: 43,
+          decoration: BoxDecoration(
+            color: PawsyColors.forest,
+            borderRadius: BorderRadius.circular(15),
           ),
-          const SizedBox(width: 10),
-          Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Text(
-                'pawsy',
-                style: TextStyle(
-                  color: PawsyPalette.text(context),
-                  fontSize: 21,
-                  height: 1,
-                  fontWeight: FontWeight.w900,
-                  letterSpacing: -0.8,
-                ),
+          child: const Icon(Icons.pets_rounded, color: Colors.white, size: 22),
+        ),
+        const SizedBox(width: 10),
+        Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Text(
+              'pawsy',
+              style: TextStyle(
+                color: PawsyPalette.text(context),
+                fontSize: 21,
+                height: 1,
+                fontWeight: FontWeight.w900,
+                letterSpacing: -0.8,
               ),
-              SizedBox(height: 4),
-              Text(
-                'PET ESSENTIALS',
-                style: TextStyle(
-                  color: PawsyPalette.muted(context),
-                  fontSize: 9,
-                  fontWeight: FontWeight.w800,
-                  letterSpacing: 1.4,
-                ),
+            ),
+            SizedBox(height: 4),
+            Text(
+              'PET ESSENTIALS',
+              style: TextStyle(
+                color: PawsyPalette.muted(context),
+                fontSize: 9,
+                fontWeight: FontWeight.w800,
+                letterSpacing: 1.4,
               ),
-            ],
-          ),
-          const Spacer(),
-        ],
-      ),
+            ),
+          ],
+        ),
+        const Spacer(),
+      ],
     ),
   );
 
