@@ -37,20 +37,20 @@ Uygulamanın temel ekranları aşağıda yer almaktadır.
 
 ### Ana sayfa
 
-![Pawsy ana sayfa](docs/screenshots/Anasayfa.webp)
+![Pawsy ana sayfa](screenshots/Anasayfa.webp)
 
 ### Beğenilenler
 
-![Pawsy beğenilenler sayfası](docs/screenshots/Favoriler.webp)
+![Pawsy beğenilenler sayfası](screenshots/Favoriler.webp)
 
 ### Ürün detayı
 
-![Pawsy ürün detay sayfası](docs/screenshots/UrunDetaySayfasi.webp)
+![Pawsy ürün detay sayfası](screenshots/UrunDetaySayfasi.webp)
 
 ### Sepet
 
-![Pawsy sepet sayfası](docs/screenshots/UrunListesiSepet.webp)
+![Pawsy sepet sayfası](screenshots/UrunListesiSepet.webp)
 
 ### Boş sepet
 
-![Pawsy boş sepet sayfası](docs/screenshots/BosSepet.webp)
+![Pawsy boş sepet sayfası](screenshots/BosSepet.webp)
