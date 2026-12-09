@@ -1,4 +1,4 @@
-# Pawsy — Pet Essentials
+# Pawsy - Pet Essentials
 
 Flutter ile hazırlanmış, evcil hayvan ürünlerini keşfetmeye yönelik mini katalog uygulaması. Ürünler kategorilere göre görüntülenebilir, aranabilir, detayları incelenebilir ve eğitim amaçlı sepete eklenebilir.
 
@@ -31,4 +31,26 @@ Bu uygulama eğitim amaçlıdır; gerçek sipariş veya ödeme işlemi yapmaz.
 
 `lib/features/catalog` katalog özelliğini data, domain ve presentation katmanlarına ayırır. `presentation/viewmodels` klasöründeki ChangeNotifier sınıfları MVVM durum yönetimini sağlar. `lib/features/cart` sepet durumunu yönetir; `assets/data/products.json` çevrimdışı katalog verisidir.
 
-Ekran görüntüleri `docs/screenshots/` klasörüne eklenecektir.
+## Ekran görüntüleri
+
+Uygulamanın temel ekranları aşağıda yer almaktadır.
+
+### Ana sayfa
+
+![Pawsy ana sayfa](docs/screenshots/Anasayfa.webp)
+
+### Beğenilenler
+
+![Pawsy beğenilenler sayfası](docs/screenshots/Favoriler.webp)
+
+### Ürün detayı
+
+![Pawsy ürün detay sayfası](docs/screenshots/UrunDetaySayfasi.webp)
+
+### Sepet
+
+![Pawsy sepet sayfası](docs/screenshots/UrunListesiSepet.webp)
+
+### Boş sepet
+
+![Pawsy boş sepet sayfası](docs/screenshots/BosSepet.webp)
