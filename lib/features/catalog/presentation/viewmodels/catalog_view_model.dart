@@ -46,10 +46,12 @@ class CatalogViewModel extends ChangeNotifier {
   CatalogSortOrder get sortOrder => _sortOrder;
 
   Future<void> toggleFavorite(Product product) async {
-    if (_favoriteIds.add(product.id)) {
-      _favoriteProducts[product.id] = product;
-    } else {
+    if (_favoriteIds.contains(product.id)) {
+      _favoriteIds.remove(product.id);
       _favoriteProducts.remove(product.id);
+    } else {
+      _favoriteIds.add(product.id);
+      _favoriteProducts[product.id] = product;
     }
     notifyListeners();
     await _persistFavorites();
