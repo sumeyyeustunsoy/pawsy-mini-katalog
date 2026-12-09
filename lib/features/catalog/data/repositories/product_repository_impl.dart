@@ -15,14 +15,21 @@ class ProductRepositoryImpl implements ProductRepository {
 
   @override
   Future<List<Product>> getProducts() async {
+    final localProducts = await _localDataSource.getProducts();
     try {
       final remoteProducts = await _remoteDataSource.getProducts();
       final petProducts = remoteProducts.where(_isPetProduct).toList();
-      if (petProducts.isNotEmpty) return petProducts;
+      final productsById = {
+        for (final product in localProducts) product.id: product,
+      };
+      for (final product in petProducts) {
+        productsById.putIfAbsent(product.id, () => product);
+      }
+      return productsById.values.toList();
     } catch (_) {
       // İnternet/API kullanılamıyorsa katalog yerel JSON'dan açılır.
     }
-    return _localDataSource.getProducts();
+    return localProducts;
   }
 
   bool _isPetProduct(Product product) {

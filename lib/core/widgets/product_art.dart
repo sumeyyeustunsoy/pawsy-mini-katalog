@@ -26,7 +26,7 @@ class ProductArt extends StatelessWidget {
         configuredPath.endsWith('.png')) {
       return configuredPath;
     }
-    final imageNumber = ((product.id - 1) % 10) + 1;
+    final imageNumber = ((product.id - 1) % 20) + 1;
     return 'assets/images/product_${imageNumber.toString().padLeft(2, '0')}.png';
   }
 
