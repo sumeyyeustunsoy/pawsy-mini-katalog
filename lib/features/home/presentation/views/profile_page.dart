@@ -114,8 +114,8 @@ class ProfilePage extends StatelessWidget {
                   ? 'Order history & returns'
                   : 'Sipariş geçmişi ve iadeler',
               subtitle: english
-                  ? '${accountViewModel.orders.length} demo orders'
-                  : '${accountViewModel.orders.length} demo sipariş',
+                  ? '${accountViewModel.orders.length} orders'
+                  : '${accountViewModel.orders.length} sipariş',
               onTap: () => Navigator.push(
                 context,
                 MaterialPageRoute<void>(
@@ -140,7 +140,7 @@ class ProfilePage extends StatelessWidget {
             ),
             _ProfileAction(
               icon: Icons.credit_card_outlined,
-              title: english ? 'Saved demo card' : 'Kayıtlı demo kartı',
+              title: english ? 'Saved card' : 'Kayıtlı kartım',
               subtitle: accountViewModel.profile.cardLastFour.isEmpty
                   ? (english ? 'Add a card' : 'Kart ekle')
                   : '•••• ${accountViewModel.profile.cardLastFour}',
@@ -206,8 +206,8 @@ class ProfilePage extends StatelessWidget {
               padding: EdgeInsets.only(top: 12),
               child: Text(
                 english
-                    ? 'This app is for learning. Basket and checkout are demonstrations only.'
-                    : 'Bu uygulama eğitim amaçlıdır. Sepet ve ödeme ekranı gerçek alışveriş yapmaz.',
+                    ? 'Thoughtful finds for your four-legged companion.'
+                    : 'Dört patili dostun için özenle seçilmiş ürünler.',
                 style: TextStyle(
                   color: PawsyPalette.muted(context),
                   fontSize: 12,

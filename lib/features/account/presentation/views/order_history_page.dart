@@ -45,8 +45,8 @@ class OrderHistoryPage extends StatelessWidget {
                     const SizedBox(height: 8),
                     Text(
                       english
-                          ? 'Demo orders you complete will appear here.'
-                          : 'Tamamladığın demo siparişler burada görünür.',
+                          ? 'Your completed orders will appear here.'
+                          : 'Tamamladığın siparişler burada görünür.',
                       textAlign: TextAlign.center,
                       style: TextStyle(color: PawsyPalette.muted(context)),
                     ),
@@ -144,7 +144,7 @@ class _OrderCard extends StatelessWidget {
             children: [
               Expanded(
                 child: Text(
-                  english ? 'Demo order total' : 'Sipariş toplamı',
+                  english ? 'Order total' : 'Sipariş toplamı',
                   style: TextStyle(color: PawsyPalette.muted(context)),
                 ),
               ),
@@ -193,8 +193,8 @@ class _OrderCard extends StatelessWidget {
             padding: const EdgeInsets.only(top: 4),
             child: Text(
               english
-                  ? 'Returns are recorded as a local demo.'
-                  : 'İadeler yerel demo kaydı olarak saklanır.',
+                  ? 'Your return request is saved with this order.'
+                  : 'İade talebin bu siparişle birlikte kayıtlı.',
               style: TextStyle(
                 color: PawsyPalette.muted(context),
                 fontSize: 10,

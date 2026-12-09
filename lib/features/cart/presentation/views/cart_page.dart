@@ -216,8 +216,8 @@ class CartPage extends StatelessWidget {
         const SizedBox(height: 7),
         Text(
           english
-              ? 'Demo basket only. No real payment is processed.'
-              : 'Eğitim amaçlı sepet simülasyonudur.',
+              ? 'Enter your address and payment details to place your order.'
+              : 'Siparişini tamamlamak için adres ve ödeme bilgilerini gir.',
           style: TextStyle(color: PawsyPalette.muted(context), fontSize: 10),
         ),
       ],

@@ -107,8 +107,8 @@ class _AddressPageState extends State<AddressPage> {
                           ? 'Keep your address up to date'
                           : 'Adresini güncel tut'),
                 subtitle: english
-                    ? 'This information stays on this device for the demo.'
-                    : 'Bu bilgiler demo kapsamında bu cihazda saklanır.',
+                    ? 'Use this address for your deliveries.'
+                    : 'Siparişlerinin teslimatı için bu adres kullanılacak.',
               ),
               const SizedBox(height: 22),
               _field(
@@ -170,19 +170,6 @@ class _AddressPageState extends State<AddressPage> {
                   ),
                 ),
               ),
-              if (widget.checkout) ...[
-                const SizedBox(height: 12),
-                Text(
-                  english
-                      ? 'Checkout is a simulation. No shipment will be created.'
-                      : 'Bu bir alışveriş simülasyonudur; gerçek gönderi oluşturulmaz.',
-                  textAlign: TextAlign.center,
-                  style: TextStyle(
-                    color: PawsyPalette.muted(context),
-                    fontSize: 12,
-                  ),
-                ),
-              ],
             ],
           ),
         ),

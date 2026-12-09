@@ -57,7 +57,7 @@ class AccountViewModel extends ChangeNotifier {
     await _dataSource.saveProfile(_profile);
   }
 
-  Future<PawsyOrder> placeDemoOrder({
+  Future<PawsyOrder> placeOrder({
     required List<PawsyOrderItem> items,
     required double total,
   }) async {

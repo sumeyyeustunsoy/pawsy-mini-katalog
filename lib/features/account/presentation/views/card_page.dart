@@ -62,7 +62,7 @@ class _CardPageState extends State<CardPage> {
       if (!mounted) return;
       if (widget.checkout) {
         final cart = widget.cartViewModel!;
-        await widget.accountViewModel.placeDemoOrder(
+        await widget.accountViewModel.placeOrder(
           items: cart.items
               .map(
                 (line) => PawsyOrderItem(
@@ -87,13 +87,11 @@ class _CardPageState extends State<CardPage> {
                 color: Colors.green,
                 size: 42,
               ),
-              title: Text(
-                english ? 'Demo order created' : 'Demo siparişin oluşturuldu',
-              ),
+              title: Text(english ? 'Order received' : 'Siparişin alındı'),
               content: Text(
                 english
-                    ? 'Your order is now in order history. No payment was charged.'
-                    : 'Siparişin profilindeki sipariş geçmişine eklendi. Gerçek ödeme alınmadı.',
+                    ? 'You can view the details in your order history.'
+                    : 'Sipariş detaylarını profilindeki sipariş geçmişinde görebilirsin.',
               ),
               actions: [
                 FilledButton(
@@ -121,7 +119,7 @@ class _CardPageState extends State<CardPage> {
       appBar: AppBar(
         title: Text(
           widget.checkout
-              ? (english ? 'Demo payment' : 'Demo ödeme')
+              ? (english ? 'Payment' : 'Ödeme')
               : (english ? 'Update card' : 'Kart bilgilerim'),
         ),
       ),
@@ -180,7 +178,7 @@ class _CardPageState extends State<CardPage> {
                   shape: RoundedRectangleBorder(
                     borderRadius: BorderRadius.circular(16),
                   ),
-                  title: Text(english ? 'Demo total' : 'Ödenecek demo tutarı'),
+                  title: Text(english ? 'Amount due' : 'Ödenecek tutar'),
                   trailing: Text(
                     '₺${cart.total.toStringAsFixed(2)}',
                     style: TextStyle(
@@ -214,8 +212,8 @@ class _CardPageState extends State<CardPage> {
                     (value?.replaceAll(RegExp(r'\D'), '').length ?? 0) == 16
                     ? null
                     : (english
-                          ? 'Enter a 16-digit demo card number'
-                          : '16 haneli demo kart numarası gir'),
+                          ? 'Enter a 16-digit card number'
+                          : '16 haneli kart numarası gir'),
                 decoration: _decoration(
                   english ? 'Card number' : 'Kart numarası',
                   Icons.credit_card_outlined,
@@ -272,8 +270,8 @@ class _CardPageState extends State<CardPage> {
                 ),
                 child: Text(
                   english
-                      ? 'Demo only. Card number, expiry and CVV are not saved or sent anywhere; only the last 4 digits are kept on this device.'
-                      : 'Yalnızca demo amaçlıdır. Kart numarası, son kullanma tarihi ve CVV kaydedilmez veya gönderilmez; cihazda sadece son 4 hane saklanır.',
+                      ? 'For your security, the full card number, expiry date and CVV are not stored. Only the last 4 digits appear in your saved cards.'
+                      : 'Güvenliğin için kart numarasının tamamı, son kullanma tarihi ve CVV kaydedilmez. Kayıtlı kartlarında yalnızca son 4 hane görüntülenir.',
                   style: TextStyle(
                     color: PawsyPalette.muted(context),
                     fontSize: 12,
@@ -294,9 +292,7 @@ class _CardPageState extends State<CardPage> {
                     _saving
                         ? (english ? 'Saving…' : 'Kaydediliyor…')
                         : widget.checkout
-                        ? (english
-                              ? 'Complete demo order'
-                              : 'Demo siparişi tamamla')
+                        ? (english ? 'Complete order' : 'Siparişi tamamla')
                         : (english ? 'Save card' : 'Kartı kaydet'),
                   ),
                 ),
