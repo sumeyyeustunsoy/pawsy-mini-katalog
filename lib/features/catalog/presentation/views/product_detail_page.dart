@@ -60,7 +60,7 @@ class _ProductDetailPageState extends State<ProductDetailPage> {
   }
 
   Widget _topBar(BuildContext context) => Padding(
-    padding: const EdgeInsets.fromLTRB(18, 8, 18, 12),
+    padding: const EdgeInsets.fromLTRB(18, 20, 18, 12),
     child: Row(
       children: [
         IconButton.filledTonal(

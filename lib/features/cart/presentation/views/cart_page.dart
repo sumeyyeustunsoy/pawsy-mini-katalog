@@ -24,7 +24,7 @@ class CartPage extends StatelessWidget {
         final english = AppSettingsScope.of(context).isEnglish;
         return SafeArea(
           child: Padding(
-            padding: const EdgeInsets.fromLTRB(20, 18, 20, 14),
+            padding: const EdgeInsets.fromLTRB(20, 30, 20, 14),
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [

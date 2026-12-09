@@ -41,89 +41,92 @@ class _CatalogPageState extends State<CatalogPage> {
       builder: (context, _) {
         final viewModel = widget.catalogViewModel;
         final english = AppSettingsScope.of(context).isEnglish;
-        return CustomScrollView(
-          slivers: [
-            SliverToBoxAdapter(child: _header(context)),
-            SliverToBoxAdapter(child: _hero(english)),
-            SliverToBoxAdapter(
-              child: _searchField(context, viewModel, english),
-            ),
-            SliverToBoxAdapter(child: _sectionHeading(context, english)),
-            SliverToBoxAdapter(child: _categoryList(context, viewModel)),
-            SliverToBoxAdapter(
-              child: _productsHeading(context, viewModel, english),
-            ),
-            if (viewModel.isLoading)
-              const SliverFillRemaining(
-                hasScrollBody: false,
-                child: Center(child: CircularProgressIndicator()),
-              )
-            else if (viewModel.errorMessage != null)
-              SliverFillRemaining(
-                hasScrollBody: false,
-                child: _message(
-                  context: context,
-                  icon: Icons.pets_rounded,
-                  message: viewModel.errorMessage!,
-                  action: TextButton.icon(
-                    onPressed: viewModel.loadProducts,
-                    icon: const Icon(Icons.refresh_rounded),
-                    label: const Text('Yeniden dene'),
-                  ),
-                ),
-              )
-            else if (viewModel.visibleProducts.isEmpty)
-              SliverFillRemaining(
-                hasScrollBody: false,
-                child: _message(
-                  context: context,
-                  icon: Icons.search_off_rounded,
-                  message: english
-                      ? 'No products match this search.'
-                      : 'Bu aramada ürün bulamadık.',
-                ),
-              )
-            else
+        return SafeArea(
+          child: CustomScrollView(
+            slivers: [
+              SliverToBoxAdapter(child: _header(context)),
+              SliverToBoxAdapter(child: _hero(english)),
               SliverToBoxAdapter(
-                child: Padding(
-                  padding: const EdgeInsets.fromLTRB(20, 0, 20, 24),
-                  child: LayoutBuilder(
-                    builder: (context, constraints) {
-                      final columns = constraints.maxWidth > 700 ? 3 : 2;
-                      return GridView.builder(
-                        shrinkWrap: true,
-                        physics: const NeverScrollableScrollPhysics(),
-                        itemCount: viewModel.visibleProducts.length,
-                        gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
-                          crossAxisCount: columns,
-                          crossAxisSpacing: 12,
-                          mainAxisSpacing: 12,
-                          childAspectRatio: 0.72,
-                        ),
-                        itemBuilder: (context, index) {
-                          final product = viewModel.visibleProducts[index];
-                          return ProductCard(
-                            product: product,
-                            cartViewModel: widget.cartViewModel,
-                            isFavorite: viewModel.isFavorite(product.id),
-                            onFavoriteTap: () =>
-                                viewModel.toggleFavorite(product),
-                            onTap: () => _openProduct(product),
-                          );
-                        },
-                      );
-                    },
+                child: _searchField(context, viewModel, english),
+              ),
+              SliverToBoxAdapter(child: _sectionHeading(context, english)),
+              SliverToBoxAdapter(child: _categoryList(context, viewModel)),
+              SliverToBoxAdapter(
+                child: _productsHeading(context, viewModel, english),
+              ),
+              if (viewModel.isLoading)
+                const SliverFillRemaining(
+                  hasScrollBody: false,
+                  child: Center(child: CircularProgressIndicator()),
+                )
+              else if (viewModel.errorMessage != null)
+                SliverFillRemaining(
+                  hasScrollBody: false,
+                  child: _message(
+                    context: context,
+                    icon: Icons.pets_rounded,
+                    message: viewModel.errorMessage!,
+                    action: TextButton.icon(
+                      onPressed: viewModel.loadProducts,
+                      icon: const Icon(Icons.refresh_rounded),
+                      label: const Text('Yeniden dene'),
+                    ),
+                  ),
+                )
+              else if (viewModel.visibleProducts.isEmpty)
+                SliverFillRemaining(
+                  hasScrollBody: false,
+                  child: _message(
+                    context: context,
+                    icon: Icons.search_off_rounded,
+                    message: english
+                        ? 'No products match this search.'
+                        : 'Bu aramada ürün bulamadık.',
+                  ),
+                )
+              else
+                SliverToBoxAdapter(
+                  child: Padding(
+                    padding: const EdgeInsets.fromLTRB(20, 0, 20, 24),
+                    child: LayoutBuilder(
+                      builder: (context, constraints) {
+                        final columns = constraints.maxWidth > 700 ? 3 : 2;
+                        return GridView.builder(
+                          shrinkWrap: true,
+                          physics: const NeverScrollableScrollPhysics(),
+                          itemCount: viewModel.visibleProducts.length,
+                          gridDelegate:
+                              SliverGridDelegateWithFixedCrossAxisCount(
+                                crossAxisCount: columns,
+                                crossAxisSpacing: 12,
+                                mainAxisSpacing: 12,
+                                childAspectRatio: 0.72,
+                              ),
+                          itemBuilder: (context, index) {
+                            final product = viewModel.visibleProducts[index];
+                            return ProductCard(
+                              product: product,
+                              cartViewModel: widget.cartViewModel,
+                              isFavorite: viewModel.isFavorite(product.id),
+                              onFavoriteTap: () =>
+                                  viewModel.toggleFavorite(product),
+                              onTap: () => _openProduct(product),
+                            );
+                          },
+                        );
+                      },
+                    ),
                   ),
                 ),
-              ),
-          ],
+            ],
+          ),
         );
       },
     );
   }
 
   Widget _header(BuildContext context) => Padding(
-    padding: const EdgeInsets.fromLTRB(20, 16, 20, 18),
+    padding: const EdgeInsets.fromLTRB(20, 28, 20, 18),
     child: Row(
       children: [
         Container(

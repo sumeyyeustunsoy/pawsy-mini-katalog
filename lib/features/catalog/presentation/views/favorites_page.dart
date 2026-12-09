@@ -32,12 +32,20 @@ class FavoritesPage extends StatelessWidget {
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             Padding(
-              padding: const EdgeInsets.fromLTRB(20, 20, 20, 5),
-              child: Text(english ? 'Favorites' : 'Beğendiklerim', style: Theme.of(context).textTheme.headlineMedium),
+              padding: const EdgeInsets.fromLTRB(20, 32, 20, 5),
+              child: Text(
+                english ? 'Favorites' : 'Beğendiklerim',
+                style: Theme.of(context).textTheme.headlineMedium,
+              ),
             ),
             Padding(
               padding: const EdgeInsets.fromLTRB(20, 0, 20, 18),
-              child: Text(english ? '${products.length} saved products' : '${products.length} ürün kaydedildi', style: Theme.of(context).textTheme.bodyMedium),
+              child: Text(
+                english
+                    ? '${products.length} saved products'
+                    : '${products.length} ürün kaydedildi',
+                style: Theme.of(context).textTheme.bodyMedium,
+              ),
             ),
             if (products.isEmpty)
               Expanded(
@@ -47,13 +55,34 @@ class FavoritesPage extends StatelessWidget {
                     child: Column(
                       mainAxisSize: MainAxisSize.min,
                       children: [
-                        const Icon(Icons.favorite_border_rounded, size: 54, color: PawsyColors.leaf),
+                        const Icon(
+                          Icons.favorite_border_rounded,
+                          size: 54,
+                          color: PawsyColors.leaf,
+                        ),
                         const SizedBox(height: 14),
-                        Text(english ? 'No favorites yet' : 'Henüz favorin yok', style: const TextStyle(fontSize: 18, fontWeight: FontWeight.w800)),
+                        Text(
+                          english ? 'No favorites yet' : 'Henüz favorin yok',
+                          style: const TextStyle(
+                            fontSize: 18,
+                            fontWeight: FontWeight.w800,
+                          ),
+                        ),
                         const SizedBox(height: 7),
-                        Text(english ? 'Tap the heart on any product to save it here.' : 'Beğendiğin ürünleri kalp simgesinden buraya ekleyebilirsin.', textAlign: TextAlign.center),
+                        Text(
+                          english
+                              ? 'Tap the heart on any product to save it here.'
+                              : 'Beğendiğin ürünleri kalp simgesinden buraya ekleyebilirsin.',
+                          textAlign: TextAlign.center,
+                        ),
                         const SizedBox(height: 15),
-                        FilledButton.icon(onPressed: onBrowse, icon: const Icon(Icons.explore_rounded), label: Text(english ? 'Explore products' : 'Ürünleri keşfet')),
+                        FilledButton.icon(
+                          onPressed: onBrowse,
+                          icon: const Icon(Icons.explore_rounded),
+                          label: Text(
+                            english ? 'Explore products' : 'Ürünleri keşfet',
+                          ),
+                        ),
                       ],
                     ),
                   ),
@@ -74,7 +103,8 @@ class FavoritesPage extends StatelessWidget {
                     product: products[index],
                     cartViewModel: cartViewModel,
                     isFavorite: catalogViewModel.isFavorite(products[index].id),
-                    onFavoriteTap: () => catalogViewModel.toggleFavorite(products[index]),
+                    onFavoriteTap: () =>
+                        catalogViewModel.toggleFavorite(products[index]),
                     onTap: () => onProductTap(products[index]),
                   ),
                 ),
